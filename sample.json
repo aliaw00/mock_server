@@ -1,0 +1,31 @@
+{
+  "routes": [
+    {
+      "path": "/api/users",
+      "method": "GET",
+      "status_code": 200,
+      "delay": 0.5,
+      "response": [
+        {"id": 1, "name": "Alice", "role": "admin"},
+        {"id": 2, "name": "Bob", "role": "user"}
+      ]
+    },
+    {
+      "path": "/api/users",
+      "method": "POST",
+      "status_code": 201,
+      "response": {
+        "success": true,
+        "message": "User created successfully"
+      }
+    },
+    {
+      "path": "/api/errors/auth",
+      "method": "GET",
+      "status_code": 401,
+      "response": {
+        "error": "Unauthorized Access"
+      }
+    }
+  ]
+}
