@@ -40,7 +40,7 @@ mock_server/
 Clone the repository and install the dependencies:
 
 ```bash
-git clone [https://github.com/yourusername/mock-server.git](https://github.com/yourusername/mock-server.git)
+git clone https://github.com/aliaw00/mock_server.git
 cd mock-server
 pip install -r requirements.txt
 
