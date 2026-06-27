@@ -42,7 +42,14 @@
                             {% elif route.method == 'PUT' %}text-orange-600
                             {% elif route.method == 'DELETE' %}text-red-600
                             {% else %}text-gray-600{% endif %}">{{ route.method }}</td>
-                        <td class="px-6 py-4 whitespace-nowrap font-mono text-sm text-gray-800"><a href="{{ route.path }}" target="_blank" class="hover:underline">{{ route.path }}</a></td>
+                        <td class="px-6 py-4 whitespace-nowrap font-mono text-sm text-gray-800">
+                            <a href="{{ route.path }}" target="_blank" class="hover:underline">{{ route.path }}</a>
+                            {% if route.graphql_query %}
+                            <div class="text-xs text-gray-500 mt-1 font-sans">
+                                Query: <code class="font-mono bg-gray-100 px-1 py-0.5 rounded text-purple-700 text-xs">{{ route.graphql_query }}</code>
+                            </div>
+                            {% endif %}
+                        </td>
                         <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ route.status_code }}</td>
                         <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ route.delay }}s</td>
                     </tr>

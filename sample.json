@@ -26,6 +26,30 @@
       "response": {
         "error": "Unauthorized Access"
       }
+    },
+    {
+      "path": "/api/users/{id}",
+      "method": "GET",
+      "status_code": 200,
+      "response": {
+        "message": "Matched a dynamic user parameter",
+        "hint": "Match pattern '/api/users/{id}' against any ID value"
+      }
+    },
+    {
+      "path": "/graphql",
+      "method": "POST",
+      "graphql_query": "query GetProduct { product { id name price } }",
+      "status_code": 200,
+      "response": {
+        "data": {
+          "product": {
+            "id": "prod_100",
+            "name": "Mock Product",
+            "price": 29.99
+          }
+        }
+      }
     }
   ]
 }

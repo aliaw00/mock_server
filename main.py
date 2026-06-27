@@ -4,9 +4,18 @@ from fastapi.templating import Jinja2Templates
 import asyncio
 
 from engine import mock_engine
+from database import init_db, load_latest_config, save_config
 
 app = FastAPI(title="Minimalist Mock Server")
 templates = Jinja2Templates(directory="templates")
+
+@app.on_event("startup")
+async def startup_event():
+    """Initializes the database and loads the last saved config on startup."""
+    init_db()
+    latest_config = load_latest_config()
+    if latest_config:
+        mock_engine.load_config_from_bytes(latest_config.encode("utf-8"))
 
 @app.get("/", response_class=HTMLResponse)
 async def dashboard(request: Request):
@@ -21,6 +30,10 @@ async def upload_config(config_file: UploadFile = File(...)):
     success = mock_engine.load_config_from_bytes(contents)
     
     if success:
+        try:
+            save_config(contents.decode("utf-8"))
+        except Exception as e:
+            print(f"Error saving config to DB: {e}")
         return {"message": "Configuration loaded successfully!"}
     return JSONResponse(status_code=400, content={"error": "Invalid JSON or schema mismatch."})
 
@@ -34,8 +47,16 @@ async def catch_all_mock_router(request: Request, full_path: str):
     if full_path in ["", "upload-config", "docs", "openapi.json"]:
         return JSONResponse(status_code=404, content={"error": "Not found"})
 
+    # Extract JSON body if POST request for GraphQL checking
+    body_json = None
+    if request.method == "POST":
+        try:
+            body_json = await request.json()
+        except Exception:
+            pass
+
     # Check the engine for a match
-    match = mock_engine.get_route_match(f"/{full_path}", request.method)
+    match = mock_engine.get_route_match(f"/{full_path}", request.method, body_json)
     
     if match:
         # Simulate network latency if configured
