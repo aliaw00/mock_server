@@ -1,4 +1,3 @@
-
 # Minimalist API Mocking Server 🚀
 
 A lightweight, zero-database, high-performance web application designed to help frontend developers and engineers instantly deploy mock REST API endpoints using a single JSON configuration file. 
@@ -154,3 +153,10 @@ python3 test_main.py
 
 Distributed under the MIT License. See `LICENSE` for more details.
 
+## 🧩 Config Template Library
+
+The dashboard includes a local library of **120 ready-to-use mock API configurations** covering common backend and frontend development scenarios such as e-commerce, blogs, social networks, authentication, payments, SaaS, booking, support, media, and delivery.
+
+Templates live in the `configs/` directory and are indexed by `configs/index.json`. The dashboard exposes them in the **Templates** tab with search, category filtering, and one-click **Add & Deploy** actions.
+
+The complete template library is also available as `configs.zip`, and from the dashboard through **Download configs.zip**. Everything remains local and offline-friendly.
