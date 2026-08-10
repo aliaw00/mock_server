@@ -73,4 +73,6 @@ temp/
 *.bak
 
 # Local Project Files
-error_prompt.txt
+error_*.txt
+dev*.md
+

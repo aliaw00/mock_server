@@ -1,3 +1,8 @@
-[x] mocking GraphQL endpoints
-[x] adding regex matching for dynamic URL parameters like /users/{id}
-[x] integrating an SQLite database for persistence
+- [ ] dark and modern/minimal mode, default light
+- [ ] logging in log file, implementation and back-end
+- [ ] add logging to front-end, on other tab(log tab)
+- [ ] useful and big list of config template for use
+    - [ ] create list of useful configurations
+    - [ ] create config for each in 'configs/'
+    - [ ] add config name list to front-end: name - description - path to file - add button
+    - [ ] create `add button` to front-end, to upload on server
