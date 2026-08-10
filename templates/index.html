@@ -3,309 +3,813 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mock API Dashboard</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-                    },
-                }
-            }
-        }
-    </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <meta name="color-scheme" content="light dark">
+    <title>Mock API · Dashboard</title>
     <style>
-        .gradient-border {
-            background: linear-gradient(90deg, #3b82f6, #8b5cf6, #ec4899, #f59e0b);
-            background-size: 400% 400%;
-            animation: gradient 3s ease infinite;
-            padding: 1px;
-            border-radius: 0.5rem;
+        :root {
+            --bg: #f5f7fb;
+            --surface: #ffffff;
+            --surface-2: #f8fafc;
+            --text: #111827;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --border-strong: #cbd5e1;
+            --accent: #2563eb;
+            --accent-soft: #eff6ff;
+            --success: #15803d;
+            --success-soft: #f0fdf4;
+            --warning: #b45309;
+            --warning-soft: #fffbeb;
+            --danger: #b91c1c;
+            --danger-soft: #fef2f2;
+            --shadow: 0 10px 30px rgba(15, 23, 42, .06);
+            --radius: 14px;
         }
-        @keyframes gradient {
-            0%, 100% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
+
+        html.dark {
+            --bg: #0b1120;
+            --surface: #111827;
+            --surface-2: #0f172a;
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --border: #1e293b;
+            --border-strong: #334155;
+            --accent: #60a5fa;
+            --accent-soft: rgba(37, 99, 235, .12);
+            --success: #4ade80;
+            --success-soft: rgba(22, 101, 52, .16);
+            --warning: #fbbf24;
+            --warning-soft: rgba(180, 83, 9, .14);
+            --danger: #f87171;
+            --danger-soft: rgba(185, 28, 28, .14);
+            --shadow: 0 16px 40px rgba(0, 0, 0, .18);
         }
-        .method-badge {
+
+        * { box-sizing: border-box; }
+
+        html {
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at top right, rgba(37, 99, 235, .06), transparent 28rem),
+                var(--bg);
+        }
+
+        a { color: inherit; }
+
+        button, input {
+            font: inherit;
+        }
+
+        .app-shell {
+            width: min(1180px, calc(100% - 32px));
+            margin: 0 auto;
+            padding: 20px 0 36px;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 18px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            min-width: 0;
+        }
+
+        .brand-mark {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: grid;
+            place-items: center;
+            background: var(--text);
+            color: var(--surface);
+            flex: 0 0 auto;
+        }
+
+        .brand-mark svg { width: 19px; height: 19px; }
+
+        .brand-copy h1 {
+            margin: 0;
+            font-size: 15px;
+            line-height: 1.2;
+            letter-spacing: -.02em;
+        }
+
+        .brand-copy p {
+            margin: 3px 0 0;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .topbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .icon-btn, .ghost-btn, .primary-btn {
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: border-color .15s ease, background .15s ease, transform .15s ease;
+        }
+
+        .icon-btn {
+            width: 36px;
+            height: 36px;
+            display: grid;
+            place-items: center;
+        }
+
+        .icon-btn:hover, .ghost-btn:hover {
+            border-color: var(--border-strong);
+            background: var(--surface-2);
+        }
+
+        .icon-btn:active, .ghost-btn:active, .primary-btn:active {
+            transform: translateY(1px);
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 8px 10px;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            background: var(--surface);
+            color: var(--muted);
+            font-size: 12px;
             font-weight: 600;
-            letter-spacing: 0.025em;
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--success);
+            box-shadow: 0 0 0 3px var(--success-soft);
+        }
+
+        .tabs {
+            display: flex;
+            gap: 2px;
+            padding: 4px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            border-radius: 12px;
+            margin-bottom: 14px;
+        }
+
+        .tab {
+            border: 0;
+            background: transparent;
+            color: var(--muted);
+            padding: 9px 13px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .tab:hover { color: var(--text); }
+
+        .tab.active {
+            color: var(--text);
+            background: var(--surface-2);
+            box-shadow: inset 0 0 0 1px var(--border);
+        }
+
+        .panel {
+            display: none;
+        }
+
+        .panel.active {
+            display: block;
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1.4fr .8fr;
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .card-pad { padding: 18px; }
+
+        .hero-copy h2 {
+            margin: 0;
+            font-size: 23px;
+            line-height: 1.2;
+            letter-spacing: -.035em;
+        }
+
+        .hero-copy p {
+            margin: 7px 0 0;
+            max-width: 660px;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .metric {
+            padding: 14px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: var(--surface-2);
+        }
+
+        .metric-label {
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .metric-value {
+            display: block;
+            margin-top: 5px;
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: -.03em;
+        }
+
+        .config-card {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            align-items: end;
+            gap: 18px;
+        }
+
+        .section-label {
+            display: block;
+            margin-bottom: 7px;
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .07em;
+            text-transform: uppercase;
+        }
+
+        .file-row {
+            display: flex;
+            gap: 9px;
+            align-items: stretch;
+        }
+
+        .file-input-wrap {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            align-items: center;
+            padding: 0 12px;
+            border: 1px dashed var(--border-strong);
+            border-radius: 10px;
+            background: var(--surface-2);
+        }
+
+        .file-input-wrap input {
+            width: 100%;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .primary-btn {
+            border-color: var(--accent);
+            background: var(--accent);
+            color: #fff;
+            min-height: 40px;
+            padding: 0 15px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .primary-btn:hover { filter: brightness(.96); }
+
+        .config-help {
+            margin: 8px 0 0;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .quick-meta {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            gap: 7px;
+            align-items: center;
+        }
+
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            min-height: 28px;
+            padding: 0 9px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: var(--surface-2);
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .route-card {
+            overflow: hidden;
+        }
+
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 18px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-head h3 {
+            margin: 0;
+            font-size: 14px;
+            letter-spacing: -.01em;
+        }
+
+        .section-head p {
+            margin: 4px 0 0;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .route-list {
+            display: grid;
+        }
+
+        .route {
+            display: grid;
+            grid-template-columns: auto minmax(0, 1fr) auto auto;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 18px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .route:last-child { border-bottom: 0; }
+
+        .route:hover { background: var(--surface-2); }
+
+        .method {
+            min-width: 55px;
+            padding: 6px 8px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: .04em;
+            border: 1px solid var(--border);
+            background: var(--surface-2);
+        }
+
+        .method-get { color: #2563eb; background: #eff6ff; border-color: #dbeafe; }
+        .method-post { color: #15803d; background: #f0fdf4; border-color: #dcfce7; }
+        .method-put { color: #b45309; background: #fffbeb; border-color: #fef3c7; }
+        .method-patch { color: #7c3aed; background: #f5f3ff; border-color: #ede9fe; }
+        .method-delete { color: #b91c1c; background: #fef2f2; border-color: #fee2e2; }
+
+        html.dark .method-get { color: #93c5fd; background: rgba(37,99,235,.12); border-color: rgba(59,130,246,.18); }
+        html.dark .method-post { color: #86efac; background: rgba(22,101,52,.12); border-color: rgba(34,197,94,.18); }
+        html.dark .method-put { color: #fcd34d; background: rgba(180,83,9,.12); border-color: rgba(245,158,11,.18); }
+        html.dark .method-patch { color: #c4b5fd; background: rgba(124,58,237,.12); border-color: rgba(139,92,246,.18); }
+        html.dark .method-delete { color: #fca5a5; background: rgba(185,28,28,.12); border-color: rgba(239,68,68,.18); }
+
+        .path {
+            min-width: 0;
+        }
+
+        .path a {
+            display: block;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            text-decoration: none;
+            font: 600 12px/1.4 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        }
+
+        .path a:hover { color: var(--accent); }
+
+        .subline {
+            margin-top: 4px;
+            display: flex;
+            gap: 7px;
+            align-items: center;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .subline code {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            max-width: 430px;
+            padding: 2px 6px;
+            border-radius: 6px;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        }
+
+        .pill {
+            white-space: nowrap;
+            padding: 5px 8px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--muted);
+            background: var(--surface);
+        }
+
+        .pill-ok {
+            color: var(--success);
+            background: var(--success-soft);
+        }
+
+        .pill-delay {
+            color: var(--warning);
+            background: var(--warning-soft);
+        }
+
+        .ghost-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            min-height: 32px;
+            padding: 0 10px;
+            font-size: 11px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 54px 18px;
+        }
+
+        .empty-icon {
+            width: 44px;
+            height: 44px;
+            margin: 0 auto 12px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            color: var(--muted);
+        }
+
+        .empty h4 {
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .empty p {
+            max-width: 440px;
+            margin: 6px auto 0;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .notice {
+            margin-top: 10px;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            display: none;
+            font-size: 12px;
+        }
+
+        .notice.show { display: block; }
+        .notice.success { color: var(--success); background: var(--success-soft); border-color: transparent; }
+        .notice.error { color: var(--danger); background: var(--danger-soft); border-color: transparent; }
+        .notice.info { color: var(--accent); background: var(--accent-soft); border-color: transparent; }
+
+        .log-placeholder {
+            padding: 48px 20px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .footer {
+            padding: 14px 2px 0;
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .footer a { text-decoration: none; }
+        .footer a:hover { color: var(--accent); }
+
+        @media (max-width: 880px) {
+            .hero { grid-template-columns: 1fr; }
+            .config-card { grid-template-columns: 1fr; }
+            .quick-meta { justify-content: flex-start; }
+        }
+
+        @media (max-width: 700px) {
+            .app-shell { width: min(100% - 20px, 1180px); padding-top: 10px; }
+            .topbar { align-items: flex-start; }
+            .status-pill { display: none; }
+            .metrics { grid-template-columns: 1fr; }
+            .route { grid-template-columns: auto minmax(0, 1fr); }
+            .route > :nth-child(3),
+            .route > :nth-child(4) { justify-self: start; }
+            .route > :nth-child(3) { grid-column: 2; }
+            .route > :nth-child(4) { grid-column: 2; }
+            .file-row { flex-direction: column; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                transition: none !important;
+            }
         }
     </style>
 </head>
-<body class="bg-gray-50 dark:bg-gray-950 text-gray-800 dark:text-gray-200 font-sans antialiased transition-colors duration-300">
-    <div class="min-h-screen">
-        <!-- Header -->
-        <header class="sticky top-0 z-10 bg-gray-50/80 dark:bg-gray-950/80 backdrop-blur-lg border-b border-gray-200 dark:border-gray-800">
-            <div class="max-w-6xl mx-auto px-6 py-4">
-                <div class="flex items-center justify-between">
-                    <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center shadow-lg">
-                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2L2 7l10 5 10-5-10-5z" />
-                            </svg>
-                        </div>
-                        <div>
-                            <h1 class="text-xl font-bold text-gray-900 dark:text-white">Mock Server</h1>
-                            <p class="text-sm text-gray-500 dark:text-gray-400">API Mocking Made Simple</p>
-                        </div>
-                    </div>
-                    
-                    <!-- Theme Toggle -->
-                    <button id="themeToggle" class="p-2 rounded-full bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors duration-200 shadow-sm">
-                        <svg id="themeIcon" class="w-5 h-5 text-gray-600 dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
-                        </svg>
-                    </button>
+<body>
+    <div class="app-shell">
+        <header class="topbar">
+            <div class="brand">
+                <div class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M7 3h7l4 4v14H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/>
+                        <path d="M14 3v5h5M9 13h6M9 17h6"/>
+                    </svg>
                 </div>
+                <div class="brand-copy">
+                    <h1>Mock API</h1>
+                    <p>Local endpoint dashboard</p>
+                </div>
+            </div>
+
+            <div class="topbar-actions">
+                <div class="status-pill">
+                    <span class="status-dot"></span>
+                    Local server
+                </div>
+                <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle theme">
+                    <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M12 3v1M12 20v1M4.93 4.93l.71.71M18.36 18.36l.71.71M3 12h1M20 12h1M4.93 19.07l.71-.71M18.36 5.64l.71-.71"/>
+                        <circle cx="12" cy="12" r="4"/>
+                    </svg>
+                </button>
             </div>
         </header>
 
-        <!-- Main Content -->
-        <main class="max-w-6xl mx-auto px-6 py-8">
-            <!-- Upload Section -->
-            <section class="bg-white dark:bg-gray-900 rounded-xl shadow-lg border border-gray-200 dark:border-gray-800 p-8 mb-8">
-                <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
-                    <div>
-                        <h2 class="text-2xl font-bold text-gray-900 dark:text-white">Configuration</h2>
-                        <p class="text-gray-500 dark:text-gray-400 mt-1">Upload JSON to define mock endpoints</p>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded-full text-xs font-medium">Hot Reload</span>
-                        <span class="px-3 py-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300 rounded-full text-xs font-medium">All HTTP Methods</span>
-                    </div>
-                </div>
-                
-                <form id="uploadForm" class="flex flex-col sm:flex-row gap-4">
-                    <div class="flex-1">
-                        <label for="configFile" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">JSON Config File</label>
-                        <input 
-                            type="file" 
-                            id="configFile" 
-                            accept=".json" 
-                            class="block w-full text-sm text-gray-500 dark:text-gray-400
-                                   file:mr-4 file:py-3 file:px-4 file:rounded-lg file:border-0
-                                   file:text-sm file:font-semibold file:bg-blue-50 dark:file:bg-gray-800
-                                   file:text-blue-700 dark:file:text-blue-300
-                                   hover:file:bg-blue-100 dark:hover:file:bg-gray-700
-                                   cursor-pointer border-0 focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400
-                                   bg-gray-50 dark:bg-gray-800 rounded-lg p-3"
-                            required
-                        />
-                        <p class="mt-2 text-xs text-gray-400 dark:text-gray-500">
-                            Supports REST, GraphQL, dynamic paths {param}, delays, custom status codes
-                        </p>
-                    </div>
-                    <div class="flex items-end">
-                        <button 
-                            type="submit" 
-                            class="w-full sm:w-auto bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 
-                                   text-white font-semibold py-3 px-8 rounded-lg shadow-lg hover:shadow-xl 
-                                   transition-all duration-200 transform hover:-translate-y-0.5 active:translate-y-0"
-                        >
-                            <span class="flex items-center justify-center gap-2">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
-                                </svg>
-                                Deploy
-                            </span>
-                        </button>
-                    </div>
-                </form>
-                
-                <div id="statusMsg" class="mt-4 p-4 rounded-lg hidden"></div>
-            </section>
+        <nav class="tabs" aria-label="Dashboard sections">
+            <button class="tab active" type="button" data-tab="overview">Overview</button>
+            <button class="tab" type="button" data-tab="routes">Endpoints</button>
+            <button class="tab" type="button" data-tab="logs">Logs</button>
+        </nav>
 
-            <!-- Active Endpoints Section -->
-            <section class="bg-white dark:bg-gray-900 rounded-xl shadow-lg border border-gray-200 dark:border-gray-800 overflow-hidden">
-                <div class="px-8 py-6 border-b border-gray-200 dark:border-gray-800">
-                    <h2 class="text-2xl font-bold text-gray-900 dark:text-white">Active Endpoints</h2>
-                    <p class="text-gray-500 dark:text-gray-400 mt-1 text-sm">
-                        {% if routes %}
-                            {{ routes|length }} route{% if routes|length == 1 %}{% else %}s{% endif %} configured
-                        {% else %}
-                            No routes active - upload a JSON configuration to begin
-                        {% endif %}
+        <section id="overview" class="panel active">
+            <div class="hero">
+                <div class="card card-pad hero-copy">
+                    <h2>Mock APIs without the overhead.</h2>
+                    <p>
+                        Load a JSON configuration, inspect active routes, and open any endpoint directly.
+                        Everything in this dashboard runs locally and avoids external runtime dependencies.
                     </p>
                 </div>
-                
-                <div class="p-8">
-                    {% if routes %}
-                    <div class="space-y-4">
-                        {% for route in routes %}
-                        <div class="bg-gray-50 dark:bg-gray-800/50 rounded-lg p-5 border border-gray-200 dark:border-gray-700 hover:shadow-md transition-shadow">
-                            <div class="flex flex-col md:flex-row md:items-center gap-4">
-                                <!-- Method Badge -->
-                                <div class="flex-shrink-0">
-                                    <span class="method-badge px-4 py-2 rounded-lg text-xs 
-                                        {% if route.method == 'GET' %}bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300
-                                        {% elif route.method == 'POST' %}bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300
-                                        {% elif route.method == 'PUT' %}bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-300
-                                        {% elif route.method == 'DELETE' %}bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-300
-                                        {% elif route.method == 'PATCH' %}bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300
-                                        {% else %}bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300{% endif %}">
-                                        {{ route.method }}
-                                    </span>
-                                </div>
-                                
-                                <!-- Path -->
-                                <div class="flex-1 min-w-0">
-                                    <a 
-                                        href="{{ route.path }}" 
-                                        target="_blank" 
-                                        class="font-mono text-gray-800 dark:text-gray-200 hover:text-blue-600 dark:hover:text-blue-400 transition-colors underline decoration-dotted"
-                                    >
-                                        {{ route.path }}
-                                    </a>
-                                    {% if route.graphql_query %}
-                                    <div class="mt-2">
-                                        <span class="text-xs bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 px-2 py-1 rounded font-medium">GraphQL</span>
-                                        <code class="ml-2 text-xs text-purple-600 dark:text-purple-400 font-mono bg-purple-50 dark:bg-purple-900/20 px-2 py-1 rounded">
-                                            {{ route.graphql_query[:60] }}{% if route.graphql_query|length > 60 %}...{% endif %}
-                                        </code>
-                                    </div>
-                                    {% endif %}
-                                </div>
-                                
-                                <!-- Status & Delay -->
-                                <div class="flex items-center gap-4 flex-shrink-0">
-                                    <span class="px-3 py-1 rounded-full text-xs font-bold 
-                                        {% if route.status_code >= 200 and route.status_code < 300 %}bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300
-                                        {% elif route.status_code >= 300 and route.status_code < 400 %}bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300
-                                        {% elif route.status_code >= 400 and route.status_code < 500 %}bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-300
-                                        {% else %}bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-300{% endif %}">
-                                        {{ route.status_code }}
-                                    </span>
-                                    {% if route.delay > 0 %}
-                                    <span class="px-3 py-1 bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-300 rounded-full text-xs font-medium">
-                                        {{ "%.2f"|format(route.delay) }}s delay
-                                    </span>
-                                    {% endif %}
-                                </div>
-                                
-                                <!-- Test Button -->
-                                <div class="flex-shrink-0">
-                                    <a 
-                                        href="{{ route.path }}" 
-                                        target="_blank" 
-                                        class="px-4 py-2 bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 
-                                               text-gray-700 dark:text-gray-300 rounded-lg text-sm font-medium
-                                               transition-colors flex items-center gap-2"
-                                    >
-                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                                        </svg>
-                                        Test
-                                    </a>
-                                </div>
-                            </div>
+
+                <div class="card card-pad">
+                    <div class="metrics">
+                        <div class="metric">
+                            <span class="metric-label">Routes</span>
+                            <strong class="metric-value">{{ routes|length if routes else 0 }}</strong>
                         </div>
-                        {% endfor %}
-                    </div>
-                    {% else %}
-                    <div class="text-center py-16">
-                        <div class="w-24 h-24 mx-auto mb-6 bg-gray-100 dark:bg-gray-800 rounded-2xl flex items-center justify-center">
-                            <svg class="w-12 h-12 text-gray-400 dark:text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
-                            </svg>
+                        <div class="metric">
+                            <span class="metric-label">Transport</span>
+                            <strong class="metric-value">HTTP</strong>
                         </div>
-                        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">No Mock Routes</h3>
-                        <p class="text-gray-500 dark:text-gray-400 max-w-md mx-auto">
-                            Upload a JSON configuration file to create mock API endpoints. 
-                            The server will automatically match requests to your defined routes.
-                        </p>
-                        <p class="mt-4 text-sm text-gray-400 dark:text-gray-500">
-                            Check out <code class="bg-gray-100 dark:bg-gray-800 px-2 py-1 rounded">sample.json</code> for an example
-                        </p>
+                        <div class="metric">
+                            <span class="metric-label">Mode</span>
+                            <strong class="metric-value">Local</strong>
+                        </div>
                     </div>
-                    {% endif %}
+                </div>
+            </div>
+
+            <section class="card config-card card-pad">
+                <div>
+                    <span class="section-label">Configuration</span>
+                    <form id="uploadForm" class="file-row">
+                        <label class="file-input-wrap">
+                            <input id="configFile" type="file" accept=".json" required>
+                        </label>
+                        <button class="primary-btn" type="submit">Deploy config</button>
+                    </form>
+                    <p class="config-help">
+                        JSON supports REST, GraphQL, dynamic paths, delays, and custom status codes.
+                    </p>
+                    <div id="statusMsg" class="notice" role="status" aria-live="polite"></div>
+                </div>
+
+                <div class="quick-meta" aria-label="Capabilities">
+                    <span class="tag">Hot reload</span>
+                    <span class="tag">REST</span>
+                    <span class="tag">GraphQL</span>
+                    <span class="tag">Dynamic paths</span>
                 </div>
             </section>
-        </main>
+        </section>
 
-        <!-- Footer -->
-        <footer class="max-w-6xl mx-auto px-6 py-6 mt-8">
-            <div class="text-center text-sm text-gray-400 dark:text-gray-500">
-                <p>Built with FastAPI & Tailwind CSS | 
-                    <a href="https://github.com/aliaw00/mock_server" target="_blank" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
-                        View on GitHub
-                    </a>
-                </p>
-            </div>
+        <section id="routes" class="panel">
+            <section class="card route-card">
+                <div class="section-head">
+                    <div>
+                        <h3>Active endpoints</h3>
+                        <p>
+                            {% if routes %}
+                                {{ routes|length }} route{% if routes|length != 1 %}s{% endif %} currently configured
+                            {% else %}
+                                No active routes
+                            {% endif %}
+                        </p>
+                    </div>
+                    <span class="tag">Local only</span>
+                </div>
+
+                {% if routes %}
+                <div class="route-list">
+                    {% for route in routes %}
+                    <article class="route">
+                        <span class="method
+                            {% if route.method == 'GET' %}method-get
+                            {% elif route.method == 'POST' %}method-post
+                            {% elif route.method == 'PUT' %}method-put
+                            {% elif route.method == 'PATCH' %}method-patch
+                            {% elif route.method == 'DELETE' %}method-delete
+                            {% endif %}">
+                            {{ route.method }}
+                        </span>
+
+                        <div class="path">
+                            <a href="{{ route.path }}" target="_blank" rel="noopener noreferrer">{{ route.path }}</a>
+
+                            {% if route.graphql_query %}
+                            <div class="subline">
+                                <span>GraphQL</span>
+                                <code>{{ route.graphql_query[:60] }}{% if route.graphql_query|length > 60 %}…{% endif %}</code>
+                            </div>
+                            {% endif %}
+                        </div>
+
+                        <div>
+                            <span class="pill {% if route.status_code >= 200 and route.status_code < 300 %}pill-ok{% endif %}">
+                                {{ route.status_code }}
+                            </span>
+                            {% if route.delay > 0 %}
+                            <span class="pill pill-delay">{{ "%.2f"|format(route.delay) }}s</span>
+                            {% endif %}
+                        </div>
+
+                        <a class="ghost-btn" href="{{ route.path }}" target="_blank" rel="noopener noreferrer">
+                            Test
+                            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <path d="M14 4h6v6M20 4l-9 9"/>
+                                <path d="M18 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/>
+                            </svg>
+                        </a>
+                    </article>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="empty">
+                    <div class="empty-icon">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6">
+                            <path d="M7 3h7l4 4v14H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/>
+                            <path d="M14 3v5h5M9 13h6M9 17h6"/>
+                        </svg>
+                    </div>
+                    <h4>No mock routes</h4>
+                    <p>
+                        Upload a JSON configuration to create endpoints. The server will automatically match
+                        requests against the configured routes.
+                    </p>
+                </div>
+                {% endif %}
+            </section>
+        </section>
+
+        <section id="logs" class="panel">
+            <section class="card log-placeholder">
+                <strong style="display:block; color:var(--text); margin-bottom:6px;">Request logs</strong>
+                The dashboard reserves this space for local request logging without adding an external logging service.
+            </section>
+        </section>
+
+        <footer class="footer">
+            <span>FastAPI · local-first · no CDN required</span>
+            <a href="https://github.com/aliaw00/mock_server" target="_blank" rel="noopener noreferrer">GitHub</a>
         </footer>
     </div>
 
     <script>
-        // Theme Management
-        const themeToggle = document.getElementById('themeToggle');
-        const themeIcon = document.getElementById('themeIcon');
-        const html = document.documentElement;
-        
-        // Check localStorage for saved theme
-        const savedTheme = localStorage.getItem('theme');
-        if (savedTheme === 'dark') {
-            html.classList.add('dark');
-            themeIcon.innerHTML = `
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-            `;
-        }
-        
-        themeToggle.addEventListener('click', () => {
-            if (html.classList.contains('dark')) {
-                html.classList.remove('dark');
-                localStorage.setItem('theme', 'light');
-                themeIcon.innerHTML = `
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
-                `;
-            } else {
-                html.classList.add('dark');
-                localStorage.setItem('theme', 'dark');
-                themeIcon.innerHTML = `
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-                `;
-            }
-        });
+        (() => {
+            const root = document.documentElement;
+            const themeToggle = document.getElementById('themeToggle');
+            const themeIcon = document.getElementById('themeIcon');
 
-        // Form Submission
-        document.getElementById('uploadForm').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const fileInput = document.getElementById('configFile');
-            if (!fileInput.files[0]) return;
+            const applyTheme = (theme) => {
+                root.classList.toggle('dark', theme === 'dark');
+                localStorage.setItem('theme', theme);
+                themeIcon.innerHTML = theme === 'dark'
+                    ? '<path d="M12 3v1M12 20v1M4.93 4.93l.71.71M18.36 18.36l.71.71M3 12h1M20 12h1M4.93 19.07l.71-.71M18.36 5.64l.71-.71"/><circle cx="12" cy="12" r="4"/>'
+                    : '<path d="M20.35 15.35A9 9 0 0 1 8.65 3.65 9.02 9.02 0 1 0 20.35 15.35Z"/>';
+            };
 
-            const formData = new FormData();
-            formData.append('config_file', fileInput.files[0]);
+            applyTheme(localStorage.getItem('theme') || 'dark');
 
-            const status = document.getElementById('statusMsg');
-            status.textContent = "Uploading configuration...";
-            status.className = "mt-4 p-4 rounded-lg bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300";
-            status.style.display = 'block';
+            themeToggle.addEventListener('click', () => {
+                applyTheme(root.classList.contains('dark') ? 'light' : 'dark');
+            });
 
-            try {
-                const response = await fetch('/upload-config', { 
-                    method: 'POST', 
-                    body: formData 
+            document.querySelectorAll('.tab').forEach((tab) => {
+                tab.addEventListener('click', () => {
+                    document.querySelectorAll('.tab').forEach((item) => item.classList.remove('active'));
+                    document.querySelectorAll('.panel').forEach((panel) => panel.classList.remove('active'));
+                    tab.classList.add('active');
+                    document.getElementById(tab.dataset.tab).classList.add('active');
                 });
-                
-                if (response.ok) {
-                    status.textContent = "Configuration loaded successfully! Redirecting...";
-                    status.className = "mt-4 p-4 rounded-lg bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-300";
-                    setTimeout(() => { window.location.reload(); }, 1000);
-                } else {
-                    const data = await response.json();
-                    status.textContent = "Error: " + (data.error || "Failed to load config.");
-                    status.className = "mt-4 p-4 rounded-lg bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-300";
+            });
+
+            const form = document.getElementById('uploadForm');
+            const fileInput = document.getElementById('configFile');
+            const status = document.getElementById('statusMsg');
+
+            const showStatus = (message, kind) => {
+                status.textContent = message;
+                status.className = `notice show ${kind}`;
+            };
+
+            form.addEventListener('submit', async (event) => {
+                event.preventDefault();
+
+                const file = fileInput.files[0];
+                if (!file) return;
+
+                const formData = new FormData();
+                formData.append('config_file', file);
+                showStatus('Deploying configuration…', 'info');
+
+                try {
+                    const response = await fetch('/upload-config', {
+                        method: 'POST',
+                        body: formData
+                    });
+
+                    let data = {};
+                    try { data = await response.json(); } catch (_) {}
+
+                    if (response.ok) {
+                        showStatus('Configuration loaded. Refreshing dashboard…', 'success');
+                        setTimeout(() => window.location.reload(), 700);
+                    } else {
+                        showStatus(data.error || 'Failed to load configuration.', 'error');
+                    }
+                } catch (_) {
+                    showStatus('Could not reach the local mock server.', 'error');
                 }
-            } catch (err) {
-                status.textContent = "Network error occurred. Please check if the server is running.";
-                status.className = "mt-4 p-4 rounded-lg bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-300";
-            }
-        });
+            });
+        })();
     </script>
 </body>
 </html>
