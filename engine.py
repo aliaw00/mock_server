@@ -3,6 +3,8 @@ import re
 from models import MockConfig, RouteDefinition
 from typing import Optional, Dict, List
 
+from logger import logger
+
 def normalize_graphql_query(query: str) -> str:
     """Removes comments and normalizes whitespaces/special characters in a GraphQL query to allow matching."""
     # Remove # comments
@@ -42,13 +44,21 @@ class MockEngine:
     def load_config_from_bytes(self, file_bytes: bytes) -> bool:
         """Parses JSON bytes and maps them for quick retrieval."""
         try:
+            logger.info("Loading configuration from bytes", {"content_length": len(file_bytes)})
             data = json.loads(file_bytes)
             # Pydantic validates the structure automatically
             self.active_config = MockConfig(**data)
             self._build_route_map()
+            
+            route_count = len(self.active_config.routes)
+            logger.info("Configuration loaded successfully", {
+                "routes_count": route_count,
+                "static_routes": len(self.static_routes),
+                "dynamic_routes": len(self.dynamic_routes)
+            })
             return True
         except Exception as e:
-            print(f"Error parsing config: {e}")
+            logger.error("Error parsing configuration", {"error": str(e)}, exc_info=True)
             return False
 
     def _build_route_map(self):
@@ -82,13 +92,25 @@ class MockEngine:
 
     def get_route_match(self, path: str, method: str, body: Optional[dict] = None) -> Optional[RouteDefinition]:
         """Finds the matching mock response for an incoming request."""
+        original_path = path
         path = path if path.startswith("/") else f"/{path}"
         method = method.upper()
+        
+        logger.debug("Looking for route match", {
+            "path": original_path,
+            "method": method,
+            "body_present": body is not None
+        })
         
         # 1. Try static routes first
         routes = self.static_routes.get((path, method), [])
         matched_route = self._find_matching_route_from_list(routes, body)
         if matched_route:
+            logger.debug("Found static route match", {
+                "path": path,
+                "method": method,
+                "status_code": matched_route.status_code
+            })
             return matched_route
             
         # 2. Try dynamic/regex routes if static didn't match
@@ -96,8 +118,18 @@ class MockEngine:
         for regex_pattern, route in dynamic_list:
             if regex_pattern.match(path):
                 if self._check_route_criteria(route, body):
+                    logger.debug("Found dynamic route match", {
+                        "path": path,
+                        "method": method,
+                        "pattern": regex_pattern.pattern,
+                        "status_code": route.status_code
+                    })
                     return route
-                    
+        
+        logger.debug("No route match found", {
+            "path": path,
+            "method": method
+        })
         return None
 
     def _find_matching_route_from_list(self, routes: List[RouteDefinition], body: Optional[dict]) -> Optional[RouteDefinition]:
