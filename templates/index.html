@@ -5,63 +5,274 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mock API Dashboard</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .gradient-border {
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6, #ec4899, #f59e0b);
+            background-size: 400% 400%;
+            animation: gradient 3s ease infinite;
+            padding: 1px;
+            border-radius: 0.5rem;
+        }
+        @keyframes gradient {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        .method-badge {
+            font-weight: 600;
+            letter-spacing: 0.025em;
+        }
+    </style>
 </head>
-<body class="bg-gray-50 text-gray-800 font-sans p-8">
-    <div class="max-w-4xl mx-auto">
-        <h1 class="text-3xl font-bold mb-2">Minimalist Mock Server</h1>
-        <p class="text-gray-600 mb-8">Instantly generate fake REST APIs from a JSON file.</p>
-
-        <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200 mb-8">
-            <h2 class="text-xl font-semibold mb-4">Upload Configuration</h2>
-            <form id="uploadForm" class="flex items-center gap-4">
-                <input type="file" id="configFile" accept=".json" class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100"/>
-                <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-6 rounded">Deploy Mocks</button>
-            </form>
-            <p id="statusMsg" class="mt-3 text-sm font-medium"></p>
-        </div>
-
-        <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
-            <div class="px-6 py-4 border-b border-gray-200 bg-gray-50">
-                <h2 class="text-xl font-semibold">Active Endpoints</h2>
+<body class="bg-gray-50 dark:bg-gray-950 text-gray-800 dark:text-gray-200 font-sans antialiased transition-colors duration-300">
+    <div class="min-h-screen">
+        <!-- Header -->
+        <header class="sticky top-0 z-10 bg-gray-50/80 dark:bg-gray-950/80 backdrop-blur-lg border-b border-gray-200 dark:border-gray-800">
+            <div class="max-w-6xl mx-auto px-6 py-4">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center shadow-lg">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2L2 7l10 5 10-5-10-5z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h1 class="text-xl font-bold text-gray-900 dark:text-white">Mock Server</h1>
+                            <p class="text-sm text-gray-500 dark:text-gray-400">API Mocking Made Simple</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Theme Toggle -->
+                    <button id="themeToggle" class="p-2 rounded-full bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors duration-200 shadow-sm">
+                        <svg id="themeIcon" class="w-5 h-5 text-gray-600 dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                        </svg>
+                    </button>
+                </div>
             </div>
-            <table class="min-w-full divide-y divide-gray-200">
-                <thead class="bg-gray-50">
-                    <tr>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Method</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Path</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Delay</th>
-                    </tr>
-                </thead>
-                <tbody class="bg-white divide-y divide-gray-200">
-                    {% for route in routes %}
-                    <tr>
-                        <td class="px-6 py-4 whitespace-nowrap font-bold 
-                            {% if route.method == 'GET' %}text-blue-600
-                            {% elif route.method == 'POST' %}text-green-600
-                            {% elif route.method == 'PUT' %}text-orange-600
-                            {% elif route.method == 'DELETE' %}text-red-600
-                            {% else %}text-gray-600{% endif %}">{{ route.method }}</td>
-                        <td class="px-6 py-4 whitespace-nowrap font-mono text-sm text-gray-800">
-                            <a href="{{ route.path }}" target="_blank" class="hover:underline">{{ route.path }}</a>
-                            {% if route.graphql_query %}
-                            <div class="text-xs text-gray-500 mt-1 font-sans">
-                                Query: <code class="font-mono bg-gray-100 px-1 py-0.5 rounded text-purple-700 text-xs">{{ route.graphql_query }}</code>
+        </header>
+
+        <!-- Main Content -->
+        <main class="max-w-6xl mx-auto px-6 py-8">
+            <!-- Upload Section -->
+            <section class="bg-white dark:bg-gray-900 rounded-xl shadow-lg border border-gray-200 dark:border-gray-800 p-8 mb-8">
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
+                    <div>
+                        <h2 class="text-2xl font-bold text-gray-900 dark:text-white">Configuration</h2>
+                        <p class="text-gray-500 dark:text-gray-400 mt-1">Upload JSON to define mock endpoints</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded-full text-xs font-medium">Hot Reload</span>
+                        <span class="px-3 py-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300 rounded-full text-xs font-medium">All HTTP Methods</span>
+                    </div>
+                </div>
+                
+                <form id="uploadForm" class="flex flex-col sm:flex-row gap-4">
+                    <div class="flex-1">
+                        <label for="configFile" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">JSON Config File</label>
+                        <input 
+                            type="file" 
+                            id="configFile" 
+                            accept=".json" 
+                            class="block w-full text-sm text-gray-500 dark:text-gray-400
+                                   file:mr-4 file:py-3 file:px-4 file:rounded-lg file:border-0
+                                   file:text-sm file:font-semibold file:bg-blue-50 dark:file:bg-gray-800
+                                   file:text-blue-700 dark:file:text-blue-300
+                                   hover:file:bg-blue-100 dark:hover:file:bg-gray-700
+                                   cursor-pointer border-0 focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400
+                                   bg-gray-50 dark:bg-gray-800 rounded-lg p-3"
+                            required
+                        />
+                        <p class="mt-2 text-xs text-gray-400 dark:text-gray-500">
+                            Supports REST, GraphQL, dynamic paths {param}, delays, custom status codes
+                        </p>
+                    </div>
+                    <div class="flex items-end">
+                        <button 
+                            type="submit" 
+                            class="w-full sm:w-auto bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 
+                                   text-white font-semibold py-3 px-8 rounded-lg shadow-lg hover:shadow-xl 
+                                   transition-all duration-200 transform hover:-translate-y-0.5 active:translate-y-0"
+                        >
+                            <span class="flex items-center justify-center gap-2">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                                </svg>
+                                Deploy
+                            </span>
+                        </button>
+                    </div>
+                </form>
+                
+                <div id="statusMsg" class="mt-4 p-4 rounded-lg hidden"></div>
+            </section>
+
+            <!-- Active Endpoints Section -->
+            <section class="bg-white dark:bg-gray-900 rounded-xl shadow-lg border border-gray-200 dark:border-gray-800 overflow-hidden">
+                <div class="px-8 py-6 border-b border-gray-200 dark:border-gray-800">
+                    <h2 class="text-2xl font-bold text-gray-900 dark:text-white">Active Endpoints</h2>
+                    <p class="text-gray-500 dark:text-gray-400 mt-1 text-sm">
+                        {% if routes %}
+                            {{ routes|length }} route{% if routes|length == 1 %}{% else %}s{% endif %} configured
+                        {% else %}
+                            No routes active - upload a JSON configuration to begin
+                        {% endif %}
+                    </p>
+                </div>
+                
+                <div class="p-8">
+                    {% if routes %}
+                    <div class="space-y-4">
+                        {% for route in routes %}
+                        <div class="bg-gray-50 dark:bg-gray-800/50 rounded-lg p-5 border border-gray-200 dark:border-gray-700 hover:shadow-md transition-shadow">
+                            <div class="flex flex-col md:flex-row md:items-center gap-4">
+                                <!-- Method Badge -->
+                                <div class="flex-shrink-0">
+                                    <span class="method-badge px-4 py-2 rounded-lg text-xs 
+                                        {% if route.method == 'GET' %}bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300
+                                        {% elif route.method == 'POST' %}bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300
+                                        {% elif route.method == 'PUT' %}bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-300
+                                        {% elif route.method == 'DELETE' %}bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-300
+                                        {% elif route.method == 'PATCH' %}bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300
+                                        {% else %}bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300{% endif %}">
+                                        {{ route.method }}
+                                    </span>
+                                </div>
+                                
+                                <!-- Path -->
+                                <div class="flex-1 min-w-0">
+                                    <a 
+                                        href="{{ route.path }}" 
+                                        target="_blank" 
+                                        class="font-mono text-gray-800 dark:text-gray-200 hover:text-blue-600 dark:hover:text-blue-400 transition-colors underline decoration-dotted"
+                                    >
+                                        {{ route.path }}
+                                    </a>
+                                    {% if route.graphql_query %}
+                                    <div class="mt-2">
+                                        <span class="text-xs bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 px-2 py-1 rounded font-medium">GraphQL</span>
+                                        <code class="ml-2 text-xs text-purple-600 dark:text-purple-400 font-mono bg-purple-50 dark:bg-purple-900/20 px-2 py-1 rounded">
+                                            {{ route.graphql_query[:60] }}{% if route.graphql_query|length > 60 %}...{% endif %}
+                                        </code>
+                                    </div>
+                                    {% endif %}
+                                </div>
+                                
+                                <!-- Status & Delay -->
+                                <div class="flex items-center gap-4 flex-shrink-0">
+                                    <span class="px-3 py-1 rounded-full text-xs font-bold 
+                                        {% if route.status_code >= 200 and route.status_code < 300 %}bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300
+                                        {% elif route.status_code >= 300 and route.status_code < 400 %}bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300
+                                        {% elif route.status_code >= 400 and route.status_code < 500 %}bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-300
+                                        {% else %}bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-300{% endif %}">
+                                        {{ route.status_code }}
+                                    </span>
+                                    {% if route.delay > 0 %}
+                                    <span class="px-3 py-1 bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-300 rounded-full text-xs font-medium">
+                                        {{ "%.2f"|format(route.delay) }}s delay
+                                    </span>
+                                    {% endif %}
+                                </div>
+                                
+                                <!-- Test Button -->
+                                <div class="flex-shrink-0">
+                                    <a 
+                                        href="{{ route.path }}" 
+                                        target="_blank" 
+                                        class="px-4 py-2 bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 
+                                               text-gray-700 dark:text-gray-300 rounded-lg text-sm font-medium
+                                               transition-colors flex items-center gap-2"
+                                    >
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                                        </svg>
+                                        Test
+                                    </a>
+                                </div>
                             </div>
-                            {% endif %}
-                        </td>
-                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ route.status_code }}</td>
-                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ route.delay }}s</td>
-                    </tr>
+                        </div>
+                        {% endfor %}
+                    </div>
                     {% else %}
-                    <tr><td colspan="4" class="px-6 py-8 text-center text-gray-500">No mock routes active. Upload a JSON file to begin.</td></tr>
-                    {% endfor %}
-                </tbody>
-            </table>
-        </div>
+                    <div class="text-center py-16">
+                        <div class="w-24 h-24 mx-auto mb-6 bg-gray-100 dark:bg-gray-800 rounded-2xl flex items-center justify-center">
+                            <svg class="w-12 h-12 text-gray-400 dark:text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">No Mock Routes</h3>
+                        <p class="text-gray-500 dark:text-gray-400 max-w-md mx-auto">
+                            Upload a JSON configuration file to create mock API endpoints. 
+                            The server will automatically match requests to your defined routes.
+                        </p>
+                        <p class="mt-4 text-sm text-gray-400 dark:text-gray-500">
+                            Check out <code class="bg-gray-100 dark:bg-gray-800 px-2 py-1 rounded">sample.json</code> for an example
+                        </p>
+                    </div>
+                    {% endif %}
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="max-w-6xl mx-auto px-6 py-6 mt-8">
+            <div class="text-center text-sm text-gray-400 dark:text-gray-500">
+                <p>Built with FastAPI & Tailwind CSS | 
+                    <a href="https://github.com/aliaw00/mock_server" target="_blank" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                        View on GitHub
+                    </a>
+                </p>
+            </div>
+        </footer>
     </div>
 
     <script>
+        // Theme Management
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        const html = document.documentElement;
+        
+        // Check localStorage for saved theme
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') {
+            html.classList.add('dark');
+            themeIcon.innerHTML = `
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            `;
+        }
+        
+        themeToggle.addEventListener('click', () => {
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+                themeIcon.innerHTML = `
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                `;
+            } else {
+                html.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+                themeIcon.innerHTML = `
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                `;
+            }
+        });
+
+        // Form Submission
         document.getElementById('uploadForm').addEventListener('submit', async (e) => {
             e.preventDefault();
             const fileInput = document.getElementById('configFile');
@@ -71,21 +282,28 @@
             formData.append('config_file', fileInput.files[0]);
 
             const status = document.getElementById('statusMsg');
-            status.textContent = "Uploading...";
-            status.className = "mt-3 text-sm font-medium text-blue-600";
+            status.textContent = "Uploading configuration...";
+            status.className = "mt-4 p-4 rounded-lg bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300";
+            status.style.display = 'block';
 
             try {
-                const response = await fetch('/upload-config', { method: 'POST', body: formData });
+                const response = await fetch('/upload-config', { 
+                    method: 'POST', 
+                    body: formData 
+                });
+                
                 if (response.ok) {
-                    window.location.reload(); // Refresh to see active routes
+                    status.textContent = "Configuration loaded successfully! Redirecting...";
+                    status.className = "mt-4 p-4 rounded-lg bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-300";
+                    setTimeout(() => { window.location.reload(); }, 1000);
                 } else {
                     const data = await response.json();
                     status.textContent = "Error: " + (data.error || "Failed to load config.");
-                    status.className = "mt-3 text-sm font-medium text-red-600";
+                    status.className = "mt-4 p-4 rounded-lg bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-300";
                 }
             } catch (err) {
-                status.textContent = "Network error occurred.";
-                status.className = "mt-3 text-sm font-medium text-red-600";
+                status.textContent = "Network error occurred. Please check if the server is running.";
+                status.className = "mt-4 p-4 rounded-lg bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-300";
             }
         });
     </script>
