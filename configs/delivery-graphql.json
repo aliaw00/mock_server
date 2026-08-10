@@ -1,0 +1,32 @@
+{
+  "routes": [
+    {
+      "path": "/api/delivery/graphql",
+      "method": "POST",
+      "graphql_query": "query GetShipment { shipment { id name status } }",
+      "response": {
+        "data": {
+          "shipment": {
+            "id": "1",
+            "name": "Mock shipment",
+            "status": "active"
+          }
+        }
+      }
+    },
+    {
+      "path": "/api/delivery/graphql",
+      "method": "POST",
+      "graphql_query": "mutation CreateShipment { createShipment { id name } }",
+      "status_code": 201,
+      "response": {
+        "data": {
+          "createshipment": {
+            "id": "101",
+            "name": "Created shipment"
+          }
+        }
+      }
+    }
+  ]
+}

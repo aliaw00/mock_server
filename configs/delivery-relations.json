@@ -1,0 +1,31 @@
+{
+  "routes": [
+    {
+      "path": "/api/delivery/shipments/{id}",
+      "method": "GET",
+      "response": {
+        "id": 1,
+        "name": "Shipment 1"
+      }
+    },
+    {
+      "path": "/api/delivery/shipments/{id}/events",
+      "method": "GET",
+      "response": [
+        {
+          "id": 10,
+          "name": "Related event"
+        }
+      ]
+    },
+    {
+      "path": "/api/delivery/shipments/{id}/events",
+      "method": "POST",
+      "status_code": 201,
+      "response": {
+        "id": 11,
+        "message": "Related resource created"
+      }
+    }
+  ]
+}

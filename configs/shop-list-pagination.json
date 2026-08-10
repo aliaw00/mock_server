@@ -1,0 +1,31 @@
+{
+  "routes": [
+    {
+      "path": "/api/shop/products",
+      "method": "GET",
+      "response": {
+        "page": 1,
+        "limit": 20,
+        "total": 125,
+        "items": [
+          {
+            "id": 1,
+            "name": "Product 1"
+          },
+          {
+            "id": 2,
+            "name": "Product 2"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/api/shop/products/{id}",
+      "method": "GET",
+      "response": {
+        "id": 1,
+        "name": "Product detail"
+      }
+    }
+  ]
+}

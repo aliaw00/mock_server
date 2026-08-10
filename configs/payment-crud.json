@@ -1,0 +1,50 @@
+{
+  "routes": [
+    {
+      "path": "/api/payments/customers",
+      "method": "GET",
+      "response": [
+        {
+          "id": 1,
+          "name": "Sample Payment 1"
+        },
+        {
+          "id": 2,
+          "name": "Sample Payment 2"
+        }
+      ]
+    },
+    {
+      "path": "/api/payments/customers/{id}",
+      "method": "GET",
+      "response": {
+        "id": 1,
+        "name": "Sample Payment 1",
+        "status": "active"
+      }
+    },
+    {
+      "path": "/api/payments/customers",
+      "method": "POST",
+      "status_code": 201,
+      "response": {
+        "id": 101,
+        "message": "Payment created"
+      }
+    },
+    {
+      "path": "/api/payments/customers/{id}",
+      "method": "PUT",
+      "response": {
+        "id": 1,
+        "message": "Payment updated"
+      }
+    },
+    {
+      "path": "/api/payments/customers/{id}",
+      "method": "DELETE",
+      "status_code": 204,
+      "response": {}
+    }
+  ]
+}

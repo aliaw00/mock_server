@@ -1,0 +1,49 @@
+{
+  "routes": [
+    {
+      "path": "/api/booking/reservation/1",
+      "method": "GET",
+      "response": {
+        "id": 1,
+        "name": "Valid reservation"
+      }
+    },
+    {
+      "path": "/api/booking/reservation/missing",
+      "method": "GET",
+      "status_code": 404,
+      "response": {
+        "error": "Resource not found"
+      }
+    },
+    {
+      "path": "/api/booking/reservation/validate",
+      "method": "POST",
+      "status_code": 422,
+      "response": {
+        "error": "Validation failed",
+        "fields": {
+          "name": [
+            "This field is required"
+          ]
+        }
+      }
+    },
+    {
+      "path": "/api/booking/reservation/secure",
+      "method": "GET",
+      "status_code": 401,
+      "response": {
+        "error": "Authentication required"
+      }
+    },
+    {
+      "path": "/api/booking/reservation/server-error",
+      "method": "GET",
+      "status_code": 500,
+      "response": {
+        "error": "Internal mock server error"
+      }
+    }
+  ]
+}

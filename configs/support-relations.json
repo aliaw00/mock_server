@@ -1,0 +1,31 @@
+{
+  "routes": [
+    {
+      "path": "/api/support/tickets/{id}",
+      "method": "GET",
+      "response": {
+        "id": 1,
+        "name": "Ticket 1"
+      }
+    },
+    {
+      "path": "/api/support/tickets/{id}/comments",
+      "method": "GET",
+      "response": [
+        {
+          "id": 10,
+          "name": "Related comment"
+        }
+      ]
+    },
+    {
+      "path": "/api/support/tickets/{id}/comments",
+      "method": "POST",
+      "status_code": 201,
+      "response": {
+        "id": 11,
+        "message": "Related resource created"
+      }
+    }
+  ]
+}

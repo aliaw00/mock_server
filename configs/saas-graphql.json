@@ -1,0 +1,32 @@
+{
+  "routes": [
+    {
+      "path": "/api/saas/graphql",
+      "method": "POST",
+      "graphql_query": "query GetProject { project { id name status } }",
+      "response": {
+        "data": {
+          "project": {
+            "id": "1",
+            "name": "Mock project",
+            "status": "active"
+          }
+        }
+      }
+    },
+    {
+      "path": "/api/saas/graphql",
+      "method": "POST",
+      "graphql_query": "mutation CreateProject { createProject { id name } }",
+      "status_code": 201,
+      "response": {
+        "data": {
+          "createproject": {
+            "id": "101",
+            "name": "Created project"
+          }
+        }
+      }
+    }
+  ]
+}

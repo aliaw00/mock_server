@@ -1,0 +1,50 @@
+{
+  "routes": [
+    {
+      "path": "/api/social/posts",
+      "method": "GET",
+      "response": [
+        {
+          "id": 1,
+          "name": "Sample Post 1"
+        },
+        {
+          "id": 2,
+          "name": "Sample Post 2"
+        }
+      ]
+    },
+    {
+      "path": "/api/social/posts/{id}",
+      "method": "GET",
+      "response": {
+        "id": 1,
+        "name": "Sample Post 1",
+        "status": "active"
+      }
+    },
+    {
+      "path": "/api/social/posts",
+      "method": "POST",
+      "status_code": 201,
+      "response": {
+        "id": 101,
+        "message": "Post created"
+      }
+    },
+    {
+      "path": "/api/social/posts/{id}",
+      "method": "PUT",
+      "response": {
+        "id": 1,
+        "message": "Post updated"
+      }
+    },
+    {
+      "path": "/api/social/posts/{id}",
+      "method": "DELETE",
+      "status_code": 204,
+      "response": {}
+    }
+  ]
+}

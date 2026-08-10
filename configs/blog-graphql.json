@@ -1,0 +1,32 @@
+{
+  "routes": [
+    {
+      "path": "/api/blog/graphql",
+      "method": "POST",
+      "graphql_query": "query GetPost { post { id name status } }",
+      "response": {
+        "data": {
+          "post": {
+            "id": "1",
+            "name": "Mock post",
+            "status": "active"
+          }
+        }
+      }
+    },
+    {
+      "path": "/api/blog/graphql",
+      "method": "POST",
+      "graphql_query": "mutation CreatePost { createPost { id name } }",
+      "status_code": 201,
+      "response": {
+        "data": {
+          "createpost": {
+            "id": "101",
+            "name": "Created post"
+          }
+        }
+      }
+    }
+  ]
+}

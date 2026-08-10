@@ -1,0 +1,30 @@
+{
+  "routes": [
+    {
+      "path": "/api/payments/search",
+      "method": "GET",
+      "response": {
+        "query": "sample",
+        "results": [
+          {
+            "id": 1,
+            "name": "Matching payment"
+          },
+          {
+            "id": 2,
+            "name": "Another payment"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/api/payments/suggestions",
+      "method": "GET",
+      "response": [
+        "payment one",
+        "payment two",
+        "payment three"
+      ]
+    }
+  ]
+}

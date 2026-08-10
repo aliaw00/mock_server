@@ -1,0 +1,31 @@
+{
+  "routes": [
+    {
+      "path": "/api/booking/properties/{id}",
+      "method": "GET",
+      "response": {
+        "id": 1,
+        "name": "Reservation 1"
+      }
+    },
+    {
+      "path": "/api/booking/properties/{id}/reservations",
+      "method": "GET",
+      "response": [
+        {
+          "id": 10,
+          "name": "Related reservation"
+        }
+      ]
+    },
+    {
+      "path": "/api/booking/properties/{id}/reservations",
+      "method": "POST",
+      "status_code": 201,
+      "response": {
+        "id": 11,
+        "message": "Related resource created"
+      }
+    }
+  ]
+}

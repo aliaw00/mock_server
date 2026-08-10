@@ -1,0 +1,50 @@
+{
+  "routes": [
+    {
+      "path": "/api/shop/products",
+      "method": "GET",
+      "response": [
+        {
+          "id": 1,
+          "name": "Sample Product 1"
+        },
+        {
+          "id": 2,
+          "name": "Sample Product 2"
+        }
+      ]
+    },
+    {
+      "path": "/api/shop/products/{id}",
+      "method": "GET",
+      "response": {
+        "id": 1,
+        "name": "Sample Product 1",
+        "status": "active"
+      }
+    },
+    {
+      "path": "/api/shop/products",
+      "method": "POST",
+      "status_code": 201,
+      "response": {
+        "id": 101,
+        "message": "Product created"
+      }
+    },
+    {
+      "path": "/api/shop/products/{id}",
+      "method": "PUT",
+      "response": {
+        "id": 1,
+        "message": "Product updated"
+      }
+    },
+    {
+      "path": "/api/shop/products/{id}",
+      "method": "DELETE",
+      "status_code": 204,
+      "response": {}
+    }
+  ]
+}

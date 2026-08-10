@@ -1,0 +1,49 @@
+{
+  "routes": [
+    {
+      "path": "/api/support/ticket/1",
+      "method": "GET",
+      "response": {
+        "id": 1,
+        "name": "Valid ticket"
+      }
+    },
+    {
+      "path": "/api/support/ticket/missing",
+      "method": "GET",
+      "status_code": 404,
+      "response": {
+        "error": "Resource not found"
+      }
+    },
+    {
+      "path": "/api/support/ticket/validate",
+      "method": "POST",
+      "status_code": 422,
+      "response": {
+        "error": "Validation failed",
+        "fields": {
+          "name": [
+            "This field is required"
+          ]
+        }
+      }
+    },
+    {
+      "path": "/api/support/ticket/secure",
+      "method": "GET",
+      "status_code": 401,
+      "response": {
+        "error": "Authentication required"
+      }
+    },
+    {
+      "path": "/api/support/ticket/server-error",
+      "method": "GET",
+      "status_code": 500,
+      "response": {
+        "error": "Internal mock server error"
+      }
+    }
+  ]
+}

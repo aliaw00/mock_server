@@ -1,0 +1,32 @@
+{
+  "routes": [
+    {
+      "path": "/api/payments/graphql",
+      "method": "POST",
+      "graphql_query": "query GetPayment { payment { id name status } }",
+      "response": {
+        "data": {
+          "payment": {
+            "id": "1",
+            "name": "Mock payment",
+            "status": "active"
+          }
+        }
+      }
+    },
+    {
+      "path": "/api/payments/graphql",
+      "method": "POST",
+      "graphql_query": "mutation CreatePayment { createPayment { id name } }",
+      "status_code": 201,
+      "response": {
+        "data": {
+          "createpayment": {
+            "id": "101",
+            "name": "Created payment"
+          }
+        }
+      }
+    }
+  ]
+}

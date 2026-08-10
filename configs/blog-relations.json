@@ -1,0 +1,31 @@
+{
+  "routes": [
+    {
+      "path": "/api/blog/posts/{id}",
+      "method": "GET",
+      "response": {
+        "id": 1,
+        "name": "Post 1"
+      }
+    },
+    {
+      "path": "/api/blog/posts/{id}/comments",
+      "method": "GET",
+      "response": [
+        {
+          "id": 10,
+          "name": "Related comment"
+        }
+      ]
+    },
+    {
+      "path": "/api/blog/posts/{id}/comments",
+      "method": "POST",
+      "status_code": 201,
+      "response": {
+        "id": 11,
+        "message": "Related resource created"
+      }
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "routes": [
+    {
+      "path": "/api/booking/properties",
+      "method": "GET",
+      "response": [
+        {
+          "id": 1,
+          "name": "Sample Reservation 1"
+        },
+        {
+          "id": 2,
+          "name": "Sample Reservation 2"
+        }
+      ]
+    },
+    {
+      "path": "/api/booking/properties/{id}",
+      "method": "GET",
+      "response": {
+        "id": 1,
+        "name": "Sample Reservation 1",
+        "status": "active"
+      }
+    },
+    {
+      "path": "/api/booking/properties",
+      "method": "POST",
+      "status_code": 201,
+      "response": {
+        "id": 101,
+        "message": "Reservation created"
+      }
+    },
+    {
+      "path": "/api/booking/properties/{id}",
+      "method": "PUT",
+      "response": {
+        "id": 1,
+        "message": "Reservation updated"
+      }
+    },
+    {
+      "path": "/api/booking/properties/{id}",
+      "method": "DELETE",
+      "status_code": 204,
+      "response": {}
+    }
+  ]
+}

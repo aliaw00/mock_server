@@ -1,0 +1,31 @@
+{
+  "routes": [
+    {
+      "path": "/api/saas/projects/{id}",
+      "method": "GET",
+      "response": {
+        "id": 1,
+        "name": "Project 1"
+      }
+    },
+    {
+      "path": "/api/saas/projects/{id}/members",
+      "method": "GET",
+      "response": [
+        {
+          "id": 10,
+          "name": "Related member"
+        }
+      ]
+    },
+    {
+      "path": "/api/saas/projects/{id}/members",
+      "method": "POST",
+      "status_code": 201,
+      "response": {
+        "id": 11,
+        "message": "Related resource created"
+      }
+    }
+  ]
+}

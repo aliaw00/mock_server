@@ -3,6 +3,7 @@ import json
 import os
 import tempfile
 import unittest
+from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
@@ -223,6 +224,30 @@ class TestAPI(unittest.TestCase):
         finally:
             logger.set_silent(False)
 
+
+    def test_config_template_catalog_has_100_plus_entries(self):
+        response = self.client.get("/api/configs")
+        self.assertEqual(response.status_code, 200)
+        data = response.json()
+        self.assertGreaterEqual(data["count"], 100)
+        self.assertTrue(all(item["path"].startswith("configs/") for item in data["configs"]))
+
+    def test_config_template_deploy(self):
+        response = self.client.get("/api/configs")
+        first = response.json()["configs"][0]
+        deploy = self.client.post(f"/api/configs/{first['filename']}/deploy")
+        self.assertEqual(deploy.status_code, 200)
+        self.assertGreater(deploy.json()["routes"], 0)
+
+    def test_config_library_download(self):
+        response = self.client.get("/api/configs/download")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.headers.get("content-type"), "application/zip")
+        self.assertTrue(len(response.content) > 1000)
+
+    def test_config_template_path_is_rejected_when_invalid(self):
+        response = self.client.post("/api/configs/../main.py/deploy")
+        self.assertEqual(response.status_code, 404)
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

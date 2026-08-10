@@ -1,0 +1,45 @@
+{
+  "routes": [
+    {
+      "path": "/api/payments/customers/{id}",
+      "method": "GET",
+      "response": {
+        "id": 1,
+        "status": "pending",
+        "next_actions": [
+          "approve",
+          "cancel"
+        ]
+      }
+    },
+    {
+      "path": "/api/payments/customers/{id}/approve",
+      "method": "POST",
+      "response": {
+        "id": 1,
+        "status": "approved"
+      }
+    },
+    {
+      "path": "/api/payments/customers/{id}/cancel",
+      "method": "POST",
+      "response": {
+        "id": 1,
+        "status": "cancelled"
+      }
+    },
+    {
+      "path": "/api/payments/customers/{id}/status",
+      "method": "GET",
+      "response": {
+        "status": "approved",
+        "history": [
+          {
+            "from": "pending",
+            "to": "approved"
+          }
+        ]
+      }
+    }
+  ]
+}

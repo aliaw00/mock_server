@@ -1,0 +1,50 @@
+{
+  "routes": [
+    {
+      "path": "/api/auth/users",
+      "method": "GET",
+      "response": [
+        {
+          "id": 1,
+          "name": "Sample User 1"
+        },
+        {
+          "id": 2,
+          "name": "Sample User 2"
+        }
+      ]
+    },
+    {
+      "path": "/api/auth/users/{id}",
+      "method": "GET",
+      "response": {
+        "id": 1,
+        "name": "Sample User 1",
+        "status": "active"
+      }
+    },
+    {
+      "path": "/api/auth/users",
+      "method": "POST",
+      "status_code": 201,
+      "response": {
+        "id": 101,
+        "message": "User created"
+      }
+    },
+    {
+      "path": "/api/auth/users/{id}",
+      "method": "PUT",
+      "response": {
+        "id": 1,
+        "message": "User updated"
+      }
+    },
+    {
+      "path": "/api/auth/users/{id}",
+      "method": "DELETE",
+      "status_code": 204,
+      "response": {}
+    }
+  ]
+}

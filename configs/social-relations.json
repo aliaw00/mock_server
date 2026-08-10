@@ -1,0 +1,31 @@
+{
+  "routes": [
+    {
+      "path": "/api/social/posts/{id}",
+      "method": "GET",
+      "response": {
+        "id": 1,
+        "name": "Post 1"
+      }
+    },
+    {
+      "path": "/api/social/posts/{id}/notifications",
+      "method": "GET",
+      "response": [
+        {
+          "id": 10,
+          "name": "Related notification"
+        }
+      ]
+    },
+    {
+      "path": "/api/social/posts/{id}/notifications",
+      "method": "POST",
+      "status_code": 201,
+      "response": {
+        "id": 11,
+        "message": "Related resource created"
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "routes": [
+    {
+      "path": "/api/media/search",
+      "method": "GET",
+      "response": {
+        "query": "sample",
+        "results": [
+          {
+            "id": 1,
+            "name": "Matching video"
+          },
+          {
+            "id": 2,
+            "name": "Another video"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/api/media/suggestions",
+      "method": "GET",
+      "response": [
+        "video one",
+        "video two",
+        "video three"
+      ]
+    }
+  ]
+}

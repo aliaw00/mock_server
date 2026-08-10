@@ -1,0 +1,32 @@
+{
+  "routes": [
+    {
+      "path": "/api/shop/graphql",
+      "method": "POST",
+      "graphql_query": "query GetProduct { product { id name status } }",
+      "response": {
+        "data": {
+          "product": {
+            "id": "1",
+            "name": "Mock product",
+            "status": "active"
+          }
+        }
+      }
+    },
+    {
+      "path": "/api/shop/graphql",
+      "method": "POST",
+      "graphql_query": "mutation CreateProduct { createProduct { id name } }",
+      "status_code": 201,
+      "response": {
+        "data": {
+          "createproduct": {
+            "id": "101",
+            "name": "Created product"
+          }
+        }
+      }
+    }
+  ]
+}

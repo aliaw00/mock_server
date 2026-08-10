@@ -1,0 +1,30 @@
+{
+  "routes": [
+    {
+      "path": "/api/blog/search",
+      "method": "GET",
+      "response": {
+        "query": "sample",
+        "results": [
+          {
+            "id": 1,
+            "name": "Matching post"
+          },
+          {
+            "id": 2,
+            "name": "Another post"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/api/blog/suggestions",
+      "method": "GET",
+      "response": [
+        "post one",
+        "post two",
+        "post three"
+      ]
+    }
+  ]
+}

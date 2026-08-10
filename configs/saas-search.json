@@ -1,0 +1,30 @@
+{
+  "routes": [
+    {
+      "path": "/api/saas/search",
+      "method": "GET",
+      "response": {
+        "query": "sample",
+        "results": [
+          {
+            "id": 1,
+            "name": "Matching project"
+          },
+          {
+            "id": 2,
+            "name": "Another project"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/api/saas/suggestions",
+      "method": "GET",
+      "response": [
+        "project one",
+        "project two",
+        "project three"
+      ]
+    }
+  ]
+}

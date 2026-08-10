@@ -1,0 +1,32 @@
+{
+  "routes": [
+    {
+      "path": "/api/booking/graphql",
+      "method": "POST",
+      "graphql_query": "query GetReservation { reservation { id name status } }",
+      "response": {
+        "data": {
+          "reservation": {
+            "id": "1",
+            "name": "Mock reservation",
+            "status": "active"
+          }
+        }
+      }
+    },
+    {
+      "path": "/api/booking/graphql",
+      "method": "POST",
+      "graphql_query": "mutation CreateReservation { createReservation { id name } }",
+      "status_code": 201,
+      "response": {
+        "data": {
+          "createreservation": {
+            "id": "101",
+            "name": "Created reservation"
+          }
+        }
+      }
+    }
+  ]
+}

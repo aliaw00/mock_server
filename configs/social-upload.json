@@ -1,0 +1,30 @@
+{
+  "routes": [
+    {
+      "path": "/api/social/uploads",
+      "method": "POST",
+      "status_code": 201,
+      "response": {
+        "upload_id": "upl_1001",
+        "status": "queued"
+      }
+    },
+    {
+      "path": "/api/social/uploads/{id}",
+      "method": "GET",
+      "response": {
+        "upload_id": "upl_1001",
+        "status": "processing",
+        "progress": 62
+      }
+    },
+    {
+      "path": "/api/social/uploads/{id}/result",
+      "method": "GET",
+      "response": {
+        "status": "ready",
+        "url": "/files/result.json"
+      }
+    }
+  ]
+}

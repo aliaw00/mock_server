@@ -1,0 +1,31 @@
+{
+  "routes": [
+    {
+      "path": "/api/auth/users/{id}",
+      "method": "GET",
+      "response": {
+        "id": 1,
+        "name": "User 1"
+      }
+    },
+    {
+      "path": "/api/auth/users/{id}/sessions",
+      "method": "GET",
+      "response": [
+        {
+          "id": 10,
+          "name": "Related session"
+        }
+      ]
+    },
+    {
+      "path": "/api/auth/users/{id}/sessions",
+      "method": "POST",
+      "status_code": 201,
+      "response": {
+        "id": 11,
+        "message": "Related resource created"
+      }
+    }
+  ]
+}

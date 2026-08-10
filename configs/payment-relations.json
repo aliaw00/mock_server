@@ -1,0 +1,31 @@
+{
+  "routes": [
+    {
+      "path": "/api/payments/customers/{id}",
+      "method": "GET",
+      "response": {
+        "id": 1,
+        "name": "Payment 1"
+      }
+    },
+    {
+      "path": "/api/payments/customers/{id}/payments",
+      "method": "GET",
+      "response": [
+        {
+          "id": 10,
+          "name": "Related payment"
+        }
+      ]
+    },
+    {
+      "path": "/api/payments/customers/{id}/payments",
+      "method": "POST",
+      "status_code": 201,
+      "response": {
+        "id": 11,
+        "message": "Related resource created"
+      }
+    }
+  ]
+}

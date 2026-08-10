@@ -1,0 +1,31 @@
+{
+  "routes": [
+    {
+      "path": "/api/media/videos/{id}",
+      "method": "GET",
+      "response": {
+        "id": 1,
+        "name": "Video 1"
+      }
+    },
+    {
+      "path": "/api/media/videos/{id}/playlists",
+      "method": "GET",
+      "response": [
+        {
+          "id": 10,
+          "name": "Related playlist"
+        }
+      ]
+    },
+    {
+      "path": "/api/media/videos/{id}/playlists",
+      "method": "POST",
+      "status_code": 201,
+      "response": {
+        "id": 11,
+        "message": "Related resource created"
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "routes": [
+    {
+      "path": "/api/shop/search",
+      "method": "GET",
+      "response": {
+        "query": "sample",
+        "results": [
+          {
+            "id": 1,
+            "name": "Matching product"
+          },
+          {
+            "id": 2,
+            "name": "Another product"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/api/shop/suggestions",
+      "method": "GET",
+      "response": [
+        "product one",
+        "product two",
+        "product three"
+      ]
+    }
+  ]
+}

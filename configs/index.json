@@ -1,0 +1,842 @@
+[
+  {
+    "id": "shop-crud",
+    "name": "E-commerce shop — CRUD REST starter",
+    "description": "A complete CRUD-style resource with list, detail, create, update and delete endpoints. Domain focus: e-commerce shop.",
+    "path": "configs/shop-crud.json",
+    "filename": "shop-crud.json"
+  },
+  {
+    "id": "shop-list-pagination",
+    "name": "E-commerce shop — Pagination & filtering",
+    "description": "List endpoints with page/limit style pagination plus filtering and sorting examples. Domain focus: e-commerce shop.",
+    "path": "configs/shop-list-pagination.json",
+    "filename": "shop-list-pagination.json"
+  },
+  {
+    "id": "shop-search",
+    "name": "E-commerce shop — Search & autocomplete",
+    "description": "Simple search, suggestions and result endpoints for frontend search UIs. Domain focus: e-commerce shop.",
+    "path": "configs/shop-search.json",
+    "filename": "shop-search.json"
+  },
+  {
+    "id": "shop-detail-errors",
+    "name": "E-commerce shop — Validation & errors",
+    "description": "Success, validation, not-found, unauthorized and server-error response examples. Domain focus: e-commerce shop.",
+    "path": "configs/shop-detail-errors.json",
+    "filename": "shop-detail-errors.json"
+  },
+  {
+    "id": "shop-workflow",
+    "name": "E-commerce shop — State workflow",
+    "description": "Endpoints representing a realistic multi-step state machine or workflow. Domain focus: e-commerce shop.",
+    "path": "configs/shop-workflow.json",
+    "filename": "shop-workflow.json"
+  },
+  {
+    "id": "shop-relations",
+    "name": "E-commerce shop — Nested relations",
+    "description": "Parent/child resources and nested paths for relational API patterns. Domain focus: e-commerce shop.",
+    "path": "configs/shop-relations.json",
+    "filename": "shop-relations.json"
+  },
+  {
+    "id": "shop-bulk",
+    "name": "E-commerce shop — Bulk operations",
+    "description": "Bulk create/update/delete-style endpoints useful for admin panels and batch jobs. Domain focus: e-commerce shop.",
+    "path": "configs/shop-bulk.json",
+    "filename": "shop-bulk.json"
+  },
+  {
+    "id": "shop-upload",
+    "name": "E-commerce shop — Upload & processing",
+    "description": "Upload-like metadata endpoints with processing status and result retrieval. Domain focus: e-commerce shop.",
+    "path": "configs/shop-upload.json",
+    "filename": "shop-upload.json"
+  },
+  {
+    "id": "shop-webhook",
+    "name": "E-commerce shop — Webhook events",
+    "description": "Webhook/event delivery APIs with event listing, retry and acknowledgement patterns. Domain focus: e-commerce shop.",
+    "path": "configs/shop-webhook.json",
+    "filename": "shop-webhook.json"
+  },
+  {
+    "id": "shop-dashboard",
+    "name": "E-commerce shop — Dashboard metrics",
+    "description": "Dashboard summary, counters, charts and recent-activity endpoints. Domain focus: e-commerce shop.",
+    "path": "configs/shop-dashboard.json",
+    "filename": "shop-dashboard.json"
+  },
+  {
+    "id": "shop-graphql",
+    "name": "E-commerce shop — GraphQL sample",
+    "description": "GraphQL query/mutation examples using the mock server GraphQL matcher. Domain focus: e-commerce shop.",
+    "path": "configs/shop-graphql.json",
+    "filename": "shop-graphql.json"
+  },
+  {
+    "id": "shop-edge-cases",
+    "name": "E-commerce shop — Frontend edge cases",
+    "description": "Slow responses and varied HTTP status codes for loading, empty, retry and error states. Domain focus: e-commerce shop.",
+    "path": "configs/shop-edge-cases.json",
+    "filename": "shop-edge-cases.json"
+  },
+  {
+    "id": "blog-crud",
+    "name": "Blog / CMS — CRUD REST starter",
+    "description": "A complete CRUD-style resource with list, detail, create, update and delete endpoints. Domain focus: blog / cms.",
+    "path": "configs/blog-crud.json",
+    "filename": "blog-crud.json"
+  },
+  {
+    "id": "blog-list-pagination",
+    "name": "Blog / CMS — Pagination & filtering",
+    "description": "List endpoints with page/limit style pagination plus filtering and sorting examples. Domain focus: blog / cms.",
+    "path": "configs/blog-list-pagination.json",
+    "filename": "blog-list-pagination.json"
+  },
+  {
+    "id": "blog-search",
+    "name": "Blog / CMS — Search & autocomplete",
+    "description": "Simple search, suggestions and result endpoints for frontend search UIs. Domain focus: blog / cms.",
+    "path": "configs/blog-search.json",
+    "filename": "blog-search.json"
+  },
+  {
+    "id": "blog-detail-errors",
+    "name": "Blog / CMS — Validation & errors",
+    "description": "Success, validation, not-found, unauthorized and server-error response examples. Domain focus: blog / cms.",
+    "path": "configs/blog-detail-errors.json",
+    "filename": "blog-detail-errors.json"
+  },
+  {
+    "id": "blog-workflow",
+    "name": "Blog / CMS — State workflow",
+    "description": "Endpoints representing a realistic multi-step state machine or workflow. Domain focus: blog / cms.",
+    "path": "configs/blog-workflow.json",
+    "filename": "blog-workflow.json"
+  },
+  {
+    "id": "blog-relations",
+    "name": "Blog / CMS — Nested relations",
+    "description": "Parent/child resources and nested paths for relational API patterns. Domain focus: blog / cms.",
+    "path": "configs/blog-relations.json",
+    "filename": "blog-relations.json"
+  },
+  {
+    "id": "blog-bulk",
+    "name": "Blog / CMS — Bulk operations",
+    "description": "Bulk create/update/delete-style endpoints useful for admin panels and batch jobs. Domain focus: blog / cms.",
+    "path": "configs/blog-bulk.json",
+    "filename": "blog-bulk.json"
+  },
+  {
+    "id": "blog-upload",
+    "name": "Blog / CMS — Upload & processing",
+    "description": "Upload-like metadata endpoints with processing status and result retrieval. Domain focus: blog / cms.",
+    "path": "configs/blog-upload.json",
+    "filename": "blog-upload.json"
+  },
+  {
+    "id": "blog-webhook",
+    "name": "Blog / CMS — Webhook events",
+    "description": "Webhook/event delivery APIs with event listing, retry and acknowledgement patterns. Domain focus: blog / cms.",
+    "path": "configs/blog-webhook.json",
+    "filename": "blog-webhook.json"
+  },
+  {
+    "id": "blog-dashboard",
+    "name": "Blog / CMS — Dashboard metrics",
+    "description": "Dashboard summary, counters, charts and recent-activity endpoints. Domain focus: blog / cms.",
+    "path": "configs/blog-dashboard.json",
+    "filename": "blog-dashboard.json"
+  },
+  {
+    "id": "blog-graphql",
+    "name": "Blog / CMS — GraphQL sample",
+    "description": "GraphQL query/mutation examples using the mock server GraphQL matcher. Domain focus: blog / cms.",
+    "path": "configs/blog-graphql.json",
+    "filename": "blog-graphql.json"
+  },
+  {
+    "id": "blog-edge-cases",
+    "name": "Blog / CMS — Frontend edge cases",
+    "description": "Slow responses and varied HTTP status codes for loading, empty, retry and error states. Domain focus: blog / cms.",
+    "path": "configs/blog-edge-cases.json",
+    "filename": "blog-edge-cases.json"
+  },
+  {
+    "id": "social-crud",
+    "name": "Social network — CRUD REST starter",
+    "description": "A complete CRUD-style resource with list, detail, create, update and delete endpoints. Domain focus: social network.",
+    "path": "configs/social-crud.json",
+    "filename": "social-crud.json"
+  },
+  {
+    "id": "social-list-pagination",
+    "name": "Social network — Pagination & filtering",
+    "description": "List endpoints with page/limit style pagination plus filtering and sorting examples. Domain focus: social network.",
+    "path": "configs/social-list-pagination.json",
+    "filename": "social-list-pagination.json"
+  },
+  {
+    "id": "social-search",
+    "name": "Social network — Search & autocomplete",
+    "description": "Simple search, suggestions and result endpoints for frontend search UIs. Domain focus: social network.",
+    "path": "configs/social-search.json",
+    "filename": "social-search.json"
+  },
+  {
+    "id": "social-detail-errors",
+    "name": "Social network — Validation & errors",
+    "description": "Success, validation, not-found, unauthorized and server-error response examples. Domain focus: social network.",
+    "path": "configs/social-detail-errors.json",
+    "filename": "social-detail-errors.json"
+  },
+  {
+    "id": "social-workflow",
+    "name": "Social network — State workflow",
+    "description": "Endpoints representing a realistic multi-step state machine or workflow. Domain focus: social network.",
+    "path": "configs/social-workflow.json",
+    "filename": "social-workflow.json"
+  },
+  {
+    "id": "social-relations",
+    "name": "Social network — Nested relations",
+    "description": "Parent/child resources and nested paths for relational API patterns. Domain focus: social network.",
+    "path": "configs/social-relations.json",
+    "filename": "social-relations.json"
+  },
+  {
+    "id": "social-bulk",
+    "name": "Social network — Bulk operations",
+    "description": "Bulk create/update/delete-style endpoints useful for admin panels and batch jobs. Domain focus: social network.",
+    "path": "configs/social-bulk.json",
+    "filename": "social-bulk.json"
+  },
+  {
+    "id": "social-upload",
+    "name": "Social network — Upload & processing",
+    "description": "Upload-like metadata endpoints with processing status and result retrieval. Domain focus: social network.",
+    "path": "configs/social-upload.json",
+    "filename": "social-upload.json"
+  },
+  {
+    "id": "social-webhook",
+    "name": "Social network — Webhook events",
+    "description": "Webhook/event delivery APIs with event listing, retry and acknowledgement patterns. Domain focus: social network.",
+    "path": "configs/social-webhook.json",
+    "filename": "social-webhook.json"
+  },
+  {
+    "id": "social-dashboard",
+    "name": "Social network — Dashboard metrics",
+    "description": "Dashboard summary, counters, charts and recent-activity endpoints. Domain focus: social network.",
+    "path": "configs/social-dashboard.json",
+    "filename": "social-dashboard.json"
+  },
+  {
+    "id": "social-graphql",
+    "name": "Social network — GraphQL sample",
+    "description": "GraphQL query/mutation examples using the mock server GraphQL matcher. Domain focus: social network.",
+    "path": "configs/social-graphql.json",
+    "filename": "social-graphql.json"
+  },
+  {
+    "id": "social-edge-cases",
+    "name": "Social network — Frontend edge cases",
+    "description": "Slow responses and varied HTTP status codes for loading, empty, retry and error states. Domain focus: social network.",
+    "path": "configs/social-edge-cases.json",
+    "filename": "social-edge-cases.json"
+  },
+  {
+    "id": "auth-crud",
+    "name": "Authentication — CRUD REST starter",
+    "description": "A complete CRUD-style resource with list, detail, create, update and delete endpoints. Domain focus: authentication.",
+    "path": "configs/auth-crud.json",
+    "filename": "auth-crud.json"
+  },
+  {
+    "id": "auth-list-pagination",
+    "name": "Authentication — Pagination & filtering",
+    "description": "List endpoints with page/limit style pagination plus filtering and sorting examples. Domain focus: authentication.",
+    "path": "configs/auth-list-pagination.json",
+    "filename": "auth-list-pagination.json"
+  },
+  {
+    "id": "auth-search",
+    "name": "Authentication — Search & autocomplete",
+    "description": "Simple search, suggestions and result endpoints for frontend search UIs. Domain focus: authentication.",
+    "path": "configs/auth-search.json",
+    "filename": "auth-search.json"
+  },
+  {
+    "id": "auth-detail-errors",
+    "name": "Authentication — Validation & errors",
+    "description": "Success, validation, not-found, unauthorized and server-error response examples. Domain focus: authentication.",
+    "path": "configs/auth-detail-errors.json",
+    "filename": "auth-detail-errors.json"
+  },
+  {
+    "id": "auth-workflow",
+    "name": "Authentication — State workflow",
+    "description": "Endpoints representing a realistic multi-step state machine or workflow. Domain focus: authentication.",
+    "path": "configs/auth-workflow.json",
+    "filename": "auth-workflow.json"
+  },
+  {
+    "id": "auth-relations",
+    "name": "Authentication — Nested relations",
+    "description": "Parent/child resources and nested paths for relational API patterns. Domain focus: authentication.",
+    "path": "configs/auth-relations.json",
+    "filename": "auth-relations.json"
+  },
+  {
+    "id": "auth-bulk",
+    "name": "Authentication — Bulk operations",
+    "description": "Bulk create/update/delete-style endpoints useful for admin panels and batch jobs. Domain focus: authentication.",
+    "path": "configs/auth-bulk.json",
+    "filename": "auth-bulk.json"
+  },
+  {
+    "id": "auth-upload",
+    "name": "Authentication — Upload & processing",
+    "description": "Upload-like metadata endpoints with processing status and result retrieval. Domain focus: authentication.",
+    "path": "configs/auth-upload.json",
+    "filename": "auth-upload.json"
+  },
+  {
+    "id": "auth-webhook",
+    "name": "Authentication — Webhook events",
+    "description": "Webhook/event delivery APIs with event listing, retry and acknowledgement patterns. Domain focus: authentication.",
+    "path": "configs/auth-webhook.json",
+    "filename": "auth-webhook.json"
+  },
+  {
+    "id": "auth-dashboard",
+    "name": "Authentication — Dashboard metrics",
+    "description": "Dashboard summary, counters, charts and recent-activity endpoints. Domain focus: authentication.",
+    "path": "configs/auth-dashboard.json",
+    "filename": "auth-dashboard.json"
+  },
+  {
+    "id": "auth-graphql",
+    "name": "Authentication — GraphQL sample",
+    "description": "GraphQL query/mutation examples using the mock server GraphQL matcher. Domain focus: authentication.",
+    "path": "configs/auth-graphql.json",
+    "filename": "auth-graphql.json"
+  },
+  {
+    "id": "auth-edge-cases",
+    "name": "Authentication — Frontend edge cases",
+    "description": "Slow responses and varied HTTP status codes for loading, empty, retry and error states. Domain focus: authentication.",
+    "path": "configs/auth-edge-cases.json",
+    "filename": "auth-edge-cases.json"
+  },
+  {
+    "id": "payment-crud",
+    "name": "Payment platform — CRUD REST starter",
+    "description": "A complete CRUD-style resource with list, detail, create, update and delete endpoints. Domain focus: payment platform.",
+    "path": "configs/payment-crud.json",
+    "filename": "payment-crud.json"
+  },
+  {
+    "id": "payment-list-pagination",
+    "name": "Payment platform — Pagination & filtering",
+    "description": "List endpoints with page/limit style pagination plus filtering and sorting examples. Domain focus: payment platform.",
+    "path": "configs/payment-list-pagination.json",
+    "filename": "payment-list-pagination.json"
+  },
+  {
+    "id": "payment-search",
+    "name": "Payment platform — Search & autocomplete",
+    "description": "Simple search, suggestions and result endpoints for frontend search UIs. Domain focus: payment platform.",
+    "path": "configs/payment-search.json",
+    "filename": "payment-search.json"
+  },
+  {
+    "id": "payment-detail-errors",
+    "name": "Payment platform — Validation & errors",
+    "description": "Success, validation, not-found, unauthorized and server-error response examples. Domain focus: payment platform.",
+    "path": "configs/payment-detail-errors.json",
+    "filename": "payment-detail-errors.json"
+  },
+  {
+    "id": "payment-workflow",
+    "name": "Payment platform — State workflow",
+    "description": "Endpoints representing a realistic multi-step state machine or workflow. Domain focus: payment platform.",
+    "path": "configs/payment-workflow.json",
+    "filename": "payment-workflow.json"
+  },
+  {
+    "id": "payment-relations",
+    "name": "Payment platform — Nested relations",
+    "description": "Parent/child resources and nested paths for relational API patterns. Domain focus: payment platform.",
+    "path": "configs/payment-relations.json",
+    "filename": "payment-relations.json"
+  },
+  {
+    "id": "payment-bulk",
+    "name": "Payment platform — Bulk operations",
+    "description": "Bulk create/update/delete-style endpoints useful for admin panels and batch jobs. Domain focus: payment platform.",
+    "path": "configs/payment-bulk.json",
+    "filename": "payment-bulk.json"
+  },
+  {
+    "id": "payment-upload",
+    "name": "Payment platform — Upload & processing",
+    "description": "Upload-like metadata endpoints with processing status and result retrieval. Domain focus: payment platform.",
+    "path": "configs/payment-upload.json",
+    "filename": "payment-upload.json"
+  },
+  {
+    "id": "payment-webhook",
+    "name": "Payment platform — Webhook events",
+    "description": "Webhook/event delivery APIs with event listing, retry and acknowledgement patterns. Domain focus: payment platform.",
+    "path": "configs/payment-webhook.json",
+    "filename": "payment-webhook.json"
+  },
+  {
+    "id": "payment-dashboard",
+    "name": "Payment platform — Dashboard metrics",
+    "description": "Dashboard summary, counters, charts and recent-activity endpoints. Domain focus: payment platform.",
+    "path": "configs/payment-dashboard.json",
+    "filename": "payment-dashboard.json"
+  },
+  {
+    "id": "payment-graphql",
+    "name": "Payment platform — GraphQL sample",
+    "description": "GraphQL query/mutation examples using the mock server GraphQL matcher. Domain focus: payment platform.",
+    "path": "configs/payment-graphql.json",
+    "filename": "payment-graphql.json"
+  },
+  {
+    "id": "payment-edge-cases",
+    "name": "Payment platform — Frontend edge cases",
+    "description": "Slow responses and varied HTTP status codes for loading, empty, retry and error states. Domain focus: payment platform.",
+    "path": "configs/payment-edge-cases.json",
+    "filename": "payment-edge-cases.json"
+  },
+  {
+    "id": "saas-crud",
+    "name": "SaaS application — CRUD REST starter",
+    "description": "A complete CRUD-style resource with list, detail, create, update and delete endpoints. Domain focus: saas application.",
+    "path": "configs/saas-crud.json",
+    "filename": "saas-crud.json"
+  },
+  {
+    "id": "saas-list-pagination",
+    "name": "SaaS application — Pagination & filtering",
+    "description": "List endpoints with page/limit style pagination plus filtering and sorting examples. Domain focus: saas application.",
+    "path": "configs/saas-list-pagination.json",
+    "filename": "saas-list-pagination.json"
+  },
+  {
+    "id": "saas-search",
+    "name": "SaaS application — Search & autocomplete",
+    "description": "Simple search, suggestions and result endpoints for frontend search UIs. Domain focus: saas application.",
+    "path": "configs/saas-search.json",
+    "filename": "saas-search.json"
+  },
+  {
+    "id": "saas-detail-errors",
+    "name": "SaaS application — Validation & errors",
+    "description": "Success, validation, not-found, unauthorized and server-error response examples. Domain focus: saas application.",
+    "path": "configs/saas-detail-errors.json",
+    "filename": "saas-detail-errors.json"
+  },
+  {
+    "id": "saas-workflow",
+    "name": "SaaS application — State workflow",
+    "description": "Endpoints representing a realistic multi-step state machine or workflow. Domain focus: saas application.",
+    "path": "configs/saas-workflow.json",
+    "filename": "saas-workflow.json"
+  },
+  {
+    "id": "saas-relations",
+    "name": "SaaS application — Nested relations",
+    "description": "Parent/child resources and nested paths for relational API patterns. Domain focus: saas application.",
+    "path": "configs/saas-relations.json",
+    "filename": "saas-relations.json"
+  },
+  {
+    "id": "saas-bulk",
+    "name": "SaaS application — Bulk operations",
+    "description": "Bulk create/update/delete-style endpoints useful for admin panels and batch jobs. Domain focus: saas application.",
+    "path": "configs/saas-bulk.json",
+    "filename": "saas-bulk.json"
+  },
+  {
+    "id": "saas-upload",
+    "name": "SaaS application — Upload & processing",
+    "description": "Upload-like metadata endpoints with processing status and result retrieval. Domain focus: saas application.",
+    "path": "configs/saas-upload.json",
+    "filename": "saas-upload.json"
+  },
+  {
+    "id": "saas-webhook",
+    "name": "SaaS application — Webhook events",
+    "description": "Webhook/event delivery APIs with event listing, retry and acknowledgement patterns. Domain focus: saas application.",
+    "path": "configs/saas-webhook.json",
+    "filename": "saas-webhook.json"
+  },
+  {
+    "id": "saas-dashboard",
+    "name": "SaaS application — Dashboard metrics",
+    "description": "Dashboard summary, counters, charts and recent-activity endpoints. Domain focus: saas application.",
+    "path": "configs/saas-dashboard.json",
+    "filename": "saas-dashboard.json"
+  },
+  {
+    "id": "saas-graphql",
+    "name": "SaaS application — GraphQL sample",
+    "description": "GraphQL query/mutation examples using the mock server GraphQL matcher. Domain focus: saas application.",
+    "path": "configs/saas-graphql.json",
+    "filename": "saas-graphql.json"
+  },
+  {
+    "id": "saas-edge-cases",
+    "name": "SaaS application — Frontend edge cases",
+    "description": "Slow responses and varied HTTP status codes for loading, empty, retry and error states. Domain focus: saas application.",
+    "path": "configs/saas-edge-cases.json",
+    "filename": "saas-edge-cases.json"
+  },
+  {
+    "id": "booking-crud",
+    "name": "Booking system — CRUD REST starter",
+    "description": "A complete CRUD-style resource with list, detail, create, update and delete endpoints. Domain focus: booking system.",
+    "path": "configs/booking-crud.json",
+    "filename": "booking-crud.json"
+  },
+  {
+    "id": "booking-list-pagination",
+    "name": "Booking system — Pagination & filtering",
+    "description": "List endpoints with page/limit style pagination plus filtering and sorting examples. Domain focus: booking system.",
+    "path": "configs/booking-list-pagination.json",
+    "filename": "booking-list-pagination.json"
+  },
+  {
+    "id": "booking-search",
+    "name": "Booking system — Search & autocomplete",
+    "description": "Simple search, suggestions and result endpoints for frontend search UIs. Domain focus: booking system.",
+    "path": "configs/booking-search.json",
+    "filename": "booking-search.json"
+  },
+  {
+    "id": "booking-detail-errors",
+    "name": "Booking system — Validation & errors",
+    "description": "Success, validation, not-found, unauthorized and server-error response examples. Domain focus: booking system.",
+    "path": "configs/booking-detail-errors.json",
+    "filename": "booking-detail-errors.json"
+  },
+  {
+    "id": "booking-workflow",
+    "name": "Booking system — State workflow",
+    "description": "Endpoints representing a realistic multi-step state machine or workflow. Domain focus: booking system.",
+    "path": "configs/booking-workflow.json",
+    "filename": "booking-workflow.json"
+  },
+  {
+    "id": "booking-relations",
+    "name": "Booking system — Nested relations",
+    "description": "Parent/child resources and nested paths for relational API patterns. Domain focus: booking system.",
+    "path": "configs/booking-relations.json",
+    "filename": "booking-relations.json"
+  },
+  {
+    "id": "booking-bulk",
+    "name": "Booking system — Bulk operations",
+    "description": "Bulk create/update/delete-style endpoints useful for admin panels and batch jobs. Domain focus: booking system.",
+    "path": "configs/booking-bulk.json",
+    "filename": "booking-bulk.json"
+  },
+  {
+    "id": "booking-upload",
+    "name": "Booking system — Upload & processing",
+    "description": "Upload-like metadata endpoints with processing status and result retrieval. Domain focus: booking system.",
+    "path": "configs/booking-upload.json",
+    "filename": "booking-upload.json"
+  },
+  {
+    "id": "booking-webhook",
+    "name": "Booking system — Webhook events",
+    "description": "Webhook/event delivery APIs with event listing, retry and acknowledgement patterns. Domain focus: booking system.",
+    "path": "configs/booking-webhook.json",
+    "filename": "booking-webhook.json"
+  },
+  {
+    "id": "booking-dashboard",
+    "name": "Booking system — Dashboard metrics",
+    "description": "Dashboard summary, counters, charts and recent-activity endpoints. Domain focus: booking system.",
+    "path": "configs/booking-dashboard.json",
+    "filename": "booking-dashboard.json"
+  },
+  {
+    "id": "booking-graphql",
+    "name": "Booking system — GraphQL sample",
+    "description": "GraphQL query/mutation examples using the mock server GraphQL matcher. Domain focus: booking system.",
+    "path": "configs/booking-graphql.json",
+    "filename": "booking-graphql.json"
+  },
+  {
+    "id": "booking-edge-cases",
+    "name": "Booking system — Frontend edge cases",
+    "description": "Slow responses and varied HTTP status codes for loading, empty, retry and error states. Domain focus: booking system.",
+    "path": "configs/booking-edge-cases.json",
+    "filename": "booking-edge-cases.json"
+  },
+  {
+    "id": "support-crud",
+    "name": "Support desk — CRUD REST starter",
+    "description": "A complete CRUD-style resource with list, detail, create, update and delete endpoints. Domain focus: support desk.",
+    "path": "configs/support-crud.json",
+    "filename": "support-crud.json"
+  },
+  {
+    "id": "support-list-pagination",
+    "name": "Support desk — Pagination & filtering",
+    "description": "List endpoints with page/limit style pagination plus filtering and sorting examples. Domain focus: support desk.",
+    "path": "configs/support-list-pagination.json",
+    "filename": "support-list-pagination.json"
+  },
+  {
+    "id": "support-search",
+    "name": "Support desk — Search & autocomplete",
+    "description": "Simple search, suggestions and result endpoints for frontend search UIs. Domain focus: support desk.",
+    "path": "configs/support-search.json",
+    "filename": "support-search.json"
+  },
+  {
+    "id": "support-detail-errors",
+    "name": "Support desk — Validation & errors",
+    "description": "Success, validation, not-found, unauthorized and server-error response examples. Domain focus: support desk.",
+    "path": "configs/support-detail-errors.json",
+    "filename": "support-detail-errors.json"
+  },
+  {
+    "id": "support-workflow",
+    "name": "Support desk — State workflow",
+    "description": "Endpoints representing a realistic multi-step state machine or workflow. Domain focus: support desk.",
+    "path": "configs/support-workflow.json",
+    "filename": "support-workflow.json"
+  },
+  {
+    "id": "support-relations",
+    "name": "Support desk — Nested relations",
+    "description": "Parent/child resources and nested paths for relational API patterns. Domain focus: support desk.",
+    "path": "configs/support-relations.json",
+    "filename": "support-relations.json"
+  },
+  {
+    "id": "support-bulk",
+    "name": "Support desk — Bulk operations",
+    "description": "Bulk create/update/delete-style endpoints useful for admin panels and batch jobs. Domain focus: support desk.",
+    "path": "configs/support-bulk.json",
+    "filename": "support-bulk.json"
+  },
+  {
+    "id": "support-upload",
+    "name": "Support desk — Upload & processing",
+    "description": "Upload-like metadata endpoints with processing status and result retrieval. Domain focus: support desk.",
+    "path": "configs/support-upload.json",
+    "filename": "support-upload.json"
+  },
+  {
+    "id": "support-webhook",
+    "name": "Support desk — Webhook events",
+    "description": "Webhook/event delivery APIs with event listing, retry and acknowledgement patterns. Domain focus: support desk.",
+    "path": "configs/support-webhook.json",
+    "filename": "support-webhook.json"
+  },
+  {
+    "id": "support-dashboard",
+    "name": "Support desk — Dashboard metrics",
+    "description": "Dashboard summary, counters, charts and recent-activity endpoints. Domain focus: support desk.",
+    "path": "configs/support-dashboard.json",
+    "filename": "support-dashboard.json"
+  },
+  {
+    "id": "support-graphql",
+    "name": "Support desk — GraphQL sample",
+    "description": "GraphQL query/mutation examples using the mock server GraphQL matcher. Domain focus: support desk.",
+    "path": "configs/support-graphql.json",
+    "filename": "support-graphql.json"
+  },
+  {
+    "id": "support-edge-cases",
+    "name": "Support desk — Frontend edge cases",
+    "description": "Slow responses and varied HTTP status codes for loading, empty, retry and error states. Domain focus: support desk.",
+    "path": "configs/support-edge-cases.json",
+    "filename": "support-edge-cases.json"
+  },
+  {
+    "id": "media-crud",
+    "name": "Media platform — CRUD REST starter",
+    "description": "A complete CRUD-style resource with list, detail, create, update and delete endpoints. Domain focus: media platform.",
+    "path": "configs/media-crud.json",
+    "filename": "media-crud.json"
+  },
+  {
+    "id": "media-list-pagination",
+    "name": "Media platform — Pagination & filtering",
+    "description": "List endpoints with page/limit style pagination plus filtering and sorting examples. Domain focus: media platform.",
+    "path": "configs/media-list-pagination.json",
+    "filename": "media-list-pagination.json"
+  },
+  {
+    "id": "media-search",
+    "name": "Media platform — Search & autocomplete",
+    "description": "Simple search, suggestions and result endpoints for frontend search UIs. Domain focus: media platform.",
+    "path": "configs/media-search.json",
+    "filename": "media-search.json"
+  },
+  {
+    "id": "media-detail-errors",
+    "name": "Media platform — Validation & errors",
+    "description": "Success, validation, not-found, unauthorized and server-error response examples. Domain focus: media platform.",
+    "path": "configs/media-detail-errors.json",
+    "filename": "media-detail-errors.json"
+  },
+  {
+    "id": "media-workflow",
+    "name": "Media platform — State workflow",
+    "description": "Endpoints representing a realistic multi-step state machine or workflow. Domain focus: media platform.",
+    "path": "configs/media-workflow.json",
+    "filename": "media-workflow.json"
+  },
+  {
+    "id": "media-relations",
+    "name": "Media platform — Nested relations",
+    "description": "Parent/child resources and nested paths for relational API patterns. Domain focus: media platform.",
+    "path": "configs/media-relations.json",
+    "filename": "media-relations.json"
+  },
+  {
+    "id": "media-bulk",
+    "name": "Media platform — Bulk operations",
+    "description": "Bulk create/update/delete-style endpoints useful for admin panels and batch jobs. Domain focus: media platform.",
+    "path": "configs/media-bulk.json",
+    "filename": "media-bulk.json"
+  },
+  {
+    "id": "media-upload",
+    "name": "Media platform — Upload & processing",
+    "description": "Upload-like metadata endpoints with processing status and result retrieval. Domain focus: media platform.",
+    "path": "configs/media-upload.json",
+    "filename": "media-upload.json"
+  },
+  {
+    "id": "media-webhook",
+    "name": "Media platform — Webhook events",
+    "description": "Webhook/event delivery APIs with event listing, retry and acknowledgement patterns. Domain focus: media platform.",
+    "path": "configs/media-webhook.json",
+    "filename": "media-webhook.json"
+  },
+  {
+    "id": "media-dashboard",
+    "name": "Media platform — Dashboard metrics",
+    "description": "Dashboard summary, counters, charts and recent-activity endpoints. Domain focus: media platform.",
+    "path": "configs/media-dashboard.json",
+    "filename": "media-dashboard.json"
+  },
+  {
+    "id": "media-graphql",
+    "name": "Media platform — GraphQL sample",
+    "description": "GraphQL query/mutation examples using the mock server GraphQL matcher. Domain focus: media platform.",
+    "path": "configs/media-graphql.json",
+    "filename": "media-graphql.json"
+  },
+  {
+    "id": "media-edge-cases",
+    "name": "Media platform — Frontend edge cases",
+    "description": "Slow responses and varied HTTP status codes for loading, empty, retry and error states. Domain focus: media platform.",
+    "path": "configs/media-edge-cases.json",
+    "filename": "media-edge-cases.json"
+  },
+  {
+    "id": "delivery-crud",
+    "name": "Delivery / logistics — CRUD REST starter",
+    "description": "A complete CRUD-style resource with list, detail, create, update and delete endpoints. Domain focus: delivery / logistics.",
+    "path": "configs/delivery-crud.json",
+    "filename": "delivery-crud.json"
+  },
+  {
+    "id": "delivery-list-pagination",
+    "name": "Delivery / logistics — Pagination & filtering",
+    "description": "List endpoints with page/limit style pagination plus filtering and sorting examples. Domain focus: delivery / logistics.",
+    "path": "configs/delivery-list-pagination.json",
+    "filename": "delivery-list-pagination.json"
+  },
+  {
+    "id": "delivery-search",
+    "name": "Delivery / logistics — Search & autocomplete",
+    "description": "Simple search, suggestions and result endpoints for frontend search UIs. Domain focus: delivery / logistics.",
+    "path": "configs/delivery-search.json",
+    "filename": "delivery-search.json"
+  },
+  {
+    "id": "delivery-detail-errors",
+    "name": "Delivery / logistics — Validation & errors",
+    "description": "Success, validation, not-found, unauthorized and server-error response examples. Domain focus: delivery / logistics.",
+    "path": "configs/delivery-detail-errors.json",
+    "filename": "delivery-detail-errors.json"
+  },
+  {
+    "id": "delivery-workflow",
+    "name": "Delivery / logistics — State workflow",
+    "description": "Endpoints representing a realistic multi-step state machine or workflow. Domain focus: delivery / logistics.",
+    "path": "configs/delivery-workflow.json",
+    "filename": "delivery-workflow.json"
+  },
+  {
+    "id": "delivery-relations",
+    "name": "Delivery / logistics — Nested relations",
+    "description": "Parent/child resources and nested paths for relational API patterns. Domain focus: delivery / logistics.",
+    "path": "configs/delivery-relations.json",
+    "filename": "delivery-relations.json"
+  },
+  {
+    "id": "delivery-bulk",
+    "name": "Delivery / logistics — Bulk operations",
+    "description": "Bulk create/update/delete-style endpoints useful for admin panels and batch jobs. Domain focus: delivery / logistics.",
+    "path": "configs/delivery-bulk.json",
+    "filename": "delivery-bulk.json"
+  },
+  {
+    "id": "delivery-upload",
+    "name": "Delivery / logistics — Upload & processing",
+    "description": "Upload-like metadata endpoints with processing status and result retrieval. Domain focus: delivery / logistics.",
+    "path": "configs/delivery-upload.json",
+    "filename": "delivery-upload.json"
+  },
+  {
+    "id": "delivery-webhook",
+    "name": "Delivery / logistics — Webhook events",
+    "description": "Webhook/event delivery APIs with event listing, retry and acknowledgement patterns. Domain focus: delivery / logistics.",
+    "path": "configs/delivery-webhook.json",
+    "filename": "delivery-webhook.json"
+  },
+  {
+    "id": "delivery-dashboard",
+    "name": "Delivery / logistics — Dashboard metrics",
+    "description": "Dashboard summary, counters, charts and recent-activity endpoints. Domain focus: delivery / logistics.",
+    "path": "configs/delivery-dashboard.json",
+    "filename": "delivery-dashboard.json"
+  },
+  {
+    "id": "delivery-graphql",
+    "name": "Delivery / logistics — GraphQL sample",
+    "description": "GraphQL query/mutation examples using the mock server GraphQL matcher. Domain focus: delivery / logistics.",
+    "path": "configs/delivery-graphql.json",
+    "filename": "delivery-graphql.json"
+  },
+  {
+    "id": "delivery-edge-cases",
+    "name": "Delivery / logistics — Frontend edge cases",
+    "description": "Slow responses and varied HTTP status codes for loading, empty, retry and error states. Domain focus: delivery / logistics.",
+    "path": "configs/delivery-edge-cases.json",
+    "filename": "delivery-edge-cases.json"
+  }
+]

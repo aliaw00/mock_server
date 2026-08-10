@@ -1,0 +1,31 @@
+{
+  "routes": [
+    {
+      "path": "/api/shop/products/{id}",
+      "method": "GET",
+      "response": {
+        "id": 1,
+        "name": "Product 1"
+      }
+    },
+    {
+      "path": "/api/shop/products/{id}/orders",
+      "method": "GET",
+      "response": [
+        {
+          "id": 10,
+          "name": "Related order"
+        }
+      ]
+    },
+    {
+      "path": "/api/shop/products/{id}/orders",
+      "method": "POST",
+      "status_code": 201,
+      "response": {
+        "id": 11,
+        "message": "Related resource created"
+      }
+    }
+  ]
+}

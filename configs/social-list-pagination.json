@@ -1,0 +1,31 @@
+{
+  "routes": [
+    {
+      "path": "/api/social/posts",
+      "method": "GET",
+      "response": {
+        "page": 1,
+        "limit": 20,
+        "total": 125,
+        "items": [
+          {
+            "id": 1,
+            "name": "Post 1"
+          },
+          {
+            "id": 2,
+            "name": "Post 2"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/api/social/posts/{id}",
+      "method": "GET",
+      "response": {
+        "id": 1,
+        "name": "Post detail"
+      }
+    }
+  ]
+}

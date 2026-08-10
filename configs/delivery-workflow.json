@@ -1,0 +1,45 @@
+{
+  "routes": [
+    {
+      "path": "/api/delivery/shipments/{id}",
+      "method": "GET",
+      "response": {
+        "id": 1,
+        "status": "pending",
+        "next_actions": [
+          "approve",
+          "cancel"
+        ]
+      }
+    },
+    {
+      "path": "/api/delivery/shipments/{id}/approve",
+      "method": "POST",
+      "response": {
+        "id": 1,
+        "status": "approved"
+      }
+    },
+    {
+      "path": "/api/delivery/shipments/{id}/cancel",
+      "method": "POST",
+      "response": {
+        "id": 1,
+        "status": "cancelled"
+      }
+    },
+    {
+      "path": "/api/delivery/shipments/{id}/status",
+      "method": "GET",
+      "response": {
+        "status": "approved",
+        "history": [
+          {
+            "from": "pending",
+            "to": "approved"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "routes": [
+    {
+      "path": "/api/media/slow",
+      "method": "GET",
+      "delay": 1.2,
+      "response": {
+        "message": "Delayed response",
+        "delay_seconds": 1.2
+      }
+    },
+    {
+      "path": "/api/media/empty",
+      "method": "GET",
+      "response": []
+    },
+    {
+      "path": "/api/media/rate-limit",
+      "method": "GET",
+      "status_code": 429,
+      "response": {
+        "error": "Too many requests",
+        "retry_after": 30
+      }
+    },
+    {
+      "path": "/api/media/unavailable",
+      "method": "GET",
+      "status_code": 503,
+      "response": {
+        "error": "Service unavailable"
+      }
+    },
+    {
+      "path": "/api/media/created",
+      "method": "POST",
+      "status_code": 201,
+      "response": {
+        "message": "Created"
+      }
+    }
+  ]
+}

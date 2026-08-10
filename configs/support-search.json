@@ -1,0 +1,30 @@
+{
+  "routes": [
+    {
+      "path": "/api/support/search",
+      "method": "GET",
+      "response": {
+        "query": "sample",
+        "results": [
+          {
+            "id": 1,
+            "name": "Matching ticket"
+          },
+          {
+            "id": 2,
+            "name": "Another ticket"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/api/support/suggestions",
+      "method": "GET",
+      "response": [
+        "ticket one",
+        "ticket two",
+        "ticket three"
+      ]
+    }
+  ]
+}

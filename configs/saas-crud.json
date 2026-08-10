@@ -1,0 +1,50 @@
+{
+  "routes": [
+    {
+      "path": "/api/saas/projects",
+      "method": "GET",
+      "response": [
+        {
+          "id": 1,
+          "name": "Sample Project 1"
+        },
+        {
+          "id": 2,
+          "name": "Sample Project 2"
+        }
+      ]
+    },
+    {
+      "path": "/api/saas/projects/{id}",
+      "method": "GET",
+      "response": {
+        "id": 1,
+        "name": "Sample Project 1",
+        "status": "active"
+      }
+    },
+    {
+      "path": "/api/saas/projects",
+      "method": "POST",
+      "status_code": 201,
+      "response": {
+        "id": 101,
+        "message": "Project created"
+      }
+    },
+    {
+      "path": "/api/saas/projects/{id}",
+      "method": "PUT",
+      "response": {
+        "id": 1,
+        "message": "Project updated"
+      }
+    },
+    {
+      "path": "/api/saas/projects/{id}",
+      "method": "DELETE",
+      "status_code": 204,
+      "response": {}
+    }
+  ]
+}

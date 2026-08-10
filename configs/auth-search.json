@@ -1,0 +1,30 @@
+{
+  "routes": [
+    {
+      "path": "/api/auth/search",
+      "method": "GET",
+      "response": {
+        "query": "sample",
+        "results": [
+          {
+            "id": 1,
+            "name": "Matching user"
+          },
+          {
+            "id": 2,
+            "name": "Another user"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/api/auth/suggestions",
+      "method": "GET",
+      "response": [
+        "user one",
+        "user two",
+        "user three"
+      ]
+    }
+  ]
+}

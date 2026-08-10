@@ -1,0 +1,49 @@
+{
+  "routes": [
+    {
+      "path": "/api/auth/user/1",
+      "method": "GET",
+      "response": {
+        "id": 1,
+        "name": "Valid user"
+      }
+    },
+    {
+      "path": "/api/auth/user/missing",
+      "method": "GET",
+      "status_code": 404,
+      "response": {
+        "error": "Resource not found"
+      }
+    },
+    {
+      "path": "/api/auth/user/validate",
+      "method": "POST",
+      "status_code": 422,
+      "response": {
+        "error": "Validation failed",
+        "fields": {
+          "name": [
+            "This field is required"
+          ]
+        }
+      }
+    },
+    {
+      "path": "/api/auth/user/secure",
+      "method": "GET",
+      "status_code": 401,
+      "response": {
+        "error": "Authentication required"
+      }
+    },
+    {
+      "path": "/api/auth/user/server-error",
+      "method": "GET",
+      "status_code": 500,
+      "response": {
+        "error": "Internal mock server error"
+      }
+    }
+  ]
+}

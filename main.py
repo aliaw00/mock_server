@@ -4,6 +4,7 @@ import argparse
 import asyncio
 import json
 import time
+from pathlib import Path
 from typing import Optional
 
 import uvicorn
@@ -17,7 +18,11 @@ from engine import mock_engine
 from logger import logger
 
 app = FastAPI(title="Minimalist Mock Server")
-templates = Jinja2Templates(directory="templates")
+BASE_DIR = Path(__file__).resolve().parent
+CONFIGS_DIR = BASE_DIR / "configs"
+CONFIGS_INDEX = CONFIGS_DIR / "index.json"
+CONFIGS_ZIP = BASE_DIR / "configs.zip"
+templates = Jinja2Templates(directory=str(BASE_DIR / "templates"))
 
 app.add_middleware(
     CORSMiddleware,
@@ -26,6 +31,25 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+def load_config_catalog() -> list[dict]:
+    """Load the static template catalog generated in configs/index.json."""
+    try:
+        return json.loads(CONFIGS_INDEX.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return []
+
+
+def resolve_config_file(filename: str) -> Path:
+    """Resolve a cataloged config filename safely inside CONFIGS_DIR."""
+    candidate = (CONFIGS_DIR / filename).resolve()
+    configs_root = CONFIGS_DIR.resolve()
+    if configs_root not in candidate.parents or candidate == CONFIGS_INDEX.resolve():
+        raise ValueError("Invalid config path")
+    if candidate.suffix.lower() != ".json" or not candidate.is_file():
+        raise FileNotFoundError(filename)
+    return candidate
 
 
 @app.on_event("startup")
@@ -62,7 +86,7 @@ async def dashboard(request: Request):
         routes = mock_engine.active_config.routes if mock_engine.active_config else []
         duration_ms = (time.perf_counter() - start_time) * 1000
         logger.log_response(request_id, 200, duration_ms=duration_ms)
-        return templates.TemplateResponse("index.html", {"request": request, "routes": routes, "silent": logger.silent})
+        return templates.TemplateResponse("index.html", {"request": request, "routes": routes, "silent": logger.silent, "config_templates": load_config_catalog()})
     except Exception as exc:
         duration_ms = (time.perf_counter() - start_time) * 1000
         logger.log_response(request_id, 500, {"error": str(exc)}, duration_ms=duration_ms)
@@ -99,6 +123,48 @@ async def export_logs():
 async def clear_logs():
     logger.clear_dashboard_logs()
     return {"message": "Dashboard logs cleared", "count": 0}
+
+
+@app.get("/api/configs")
+async def list_config_templates():
+    configs = load_config_catalog()
+    return {"configs": configs, "count": len(configs)}
+
+
+@app.get("/api/configs/download")
+async def download_config_library():
+    if not CONFIGS_ZIP.is_file():
+        return JSONResponse(status_code=404, content={"error": "Config library archive not found"})
+    return Response(
+        content=CONFIGS_ZIP.read_bytes(),
+        media_type="application/zip",
+        headers={"Content-Disposition": 'attachment; filename="configs.zip"'},
+    )
+
+
+@app.post("/api/configs/{filename:path}/deploy")
+async def deploy_config_template(filename: str):
+    try:
+        config_path = resolve_config_file(filename)
+    except (ValueError, FileNotFoundError):
+        return JSONResponse(status_code=404, content={"error": "Config template not found"})
+
+    contents = config_path.read_bytes()
+    start_time = time.perf_counter()
+    if not mock_engine.load_config_from_bytes(contents):
+        return JSONResponse(status_code=400, content={"error": "Template contains invalid configuration"})
+
+    try:
+        save_config(contents.decode("utf-8"))
+    except Exception as exc:
+        logger.error("Error saving template config to DB", {"config_name": config_path.name, "error": str(exc)}, exc_info=True)
+        return JSONResponse(status_code=500, content={"error": "Failed to save configuration"})
+
+    route_count = len(mock_engine.active_config.routes) if mock_engine.active_config else 0
+    duration_ms = (time.perf_counter() - start_time) * 1000
+    logger.log_config_event("template_deploy", config_name=config_path.name, routes_count=route_count)
+    logger.info("Configuration template deployed", {"config_name": config_path.name, "routes_count": route_count, "duration_ms": round(duration_ms, 2)})
+    return {"message": "Configuration template deployed successfully", "name": config_path.name, "routes": route_count}
 
 
 @app.get("/api/status")
@@ -160,7 +226,7 @@ async def catch_all_mock_router(request: Request, full_path: str):
     start_time = time.perf_counter()
     request_id = logger.log_request(request)
 
-    if full_path in {"", "upload-config", "docs", "openapi.json", "redoc", "api/logs", "api/logs/export", "api/logs/clear", "api/status"}:
+    if (full_path in {"", "upload-config", "docs", "openapi.json", "redoc", "api/logs", "api/logs/export", "api/logs/clear", "api/status", "api/configs", "api/configs/download"} or full_path.startswith("api/configs/") or full_path.startswith("api/logs")):
         duration_ms = (time.perf_counter() - start_time) * 1000
         logger.log_response(request_id, 404, {"error": "Not found"}, duration_ms=duration_ms)
         return JSONResponse(status_code=404, content={"error": "Not found"})

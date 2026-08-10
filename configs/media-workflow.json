@@ -1,0 +1,45 @@
+{
+  "routes": [
+    {
+      "path": "/api/media/videos/{id}",
+      "method": "GET",
+      "response": {
+        "id": 1,
+        "status": "pending",
+        "next_actions": [
+          "approve",
+          "cancel"
+        ]
+      }
+    },
+    {
+      "path": "/api/media/videos/{id}/approve",
+      "method": "POST",
+      "response": {
+        "id": 1,
+        "status": "approved"
+      }
+    },
+    {
+      "path": "/api/media/videos/{id}/cancel",
+      "method": "POST",
+      "response": {
+        "id": 1,
+        "status": "cancelled"
+      }
+    },
+    {
+      "path": "/api/media/videos/{id}/status",
+      "method": "GET",
+      "response": {
+        "status": "approved",
+        "history": [
+          {
+            "from": "pending",
+            "to": "approved"
+          }
+        ]
+      }
+    }
+  ]
+}

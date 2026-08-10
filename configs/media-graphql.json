@@ -1,0 +1,32 @@
+{
+  "routes": [
+    {
+      "path": "/api/media/graphql",
+      "method": "POST",
+      "graphql_query": "query GetVideo { video { id name status } }",
+      "response": {
+        "data": {
+          "video": {
+            "id": "1",
+            "name": "Mock video",
+            "status": "active"
+          }
+        }
+      }
+    },
+    {
+      "path": "/api/media/graphql",
+      "method": "POST",
+      "graphql_query": "mutation CreateVideo { createVideo { id name } }",
+      "status_code": 201,
+      "response": {
+        "data": {
+          "createvideo": {
+            "id": "101",
+            "name": "Created video"
+          }
+        }
+      }
+    }
+  ]
+}

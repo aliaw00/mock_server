@@ -1,0 +1,30 @@
+{
+  "routes": [
+    {
+      "path": "/api/delivery/search",
+      "method": "GET",
+      "response": {
+        "query": "sample",
+        "results": [
+          {
+            "id": 1,
+            "name": "Matching shipment"
+          },
+          {
+            "id": 2,
+            "name": "Another shipment"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/api/delivery/suggestions",
+      "method": "GET",
+      "response": [
+        "shipment one",
+        "shipment two",
+        "shipment three"
+      ]
+    }
+  ]
+}

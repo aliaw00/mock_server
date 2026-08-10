@@ -1,0 +1,30 @@
+{
+  "routes": [
+    {
+      "path": "/api/booking/search",
+      "method": "GET",
+      "response": {
+        "query": "sample",
+        "results": [
+          {
+            "id": 1,
+            "name": "Matching reservation"
+          },
+          {
+            "id": 2,
+            "name": "Another reservation"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/api/booking/suggestions",
+      "method": "GET",
+      "response": [
+        "reservation one",
+        "reservation two",
+        "reservation three"
+      ]
+    }
+  ]
+}

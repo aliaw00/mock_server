@@ -1,0 +1,50 @@
+{
+  "routes": [
+    {
+      "path": "/api/media/videos",
+      "method": "GET",
+      "response": [
+        {
+          "id": 1,
+          "name": "Sample Video 1"
+        },
+        {
+          "id": 2,
+          "name": "Sample Video 2"
+        }
+      ]
+    },
+    {
+      "path": "/api/media/videos/{id}",
+      "method": "GET",
+      "response": {
+        "id": 1,
+        "name": "Sample Video 1",
+        "status": "active"
+      }
+    },
+    {
+      "path": "/api/media/videos",
+      "method": "POST",
+      "status_code": 201,
+      "response": {
+        "id": 101,
+        "message": "Video created"
+      }
+    },
+    {
+      "path": "/api/media/videos/{id}",
+      "method": "PUT",
+      "response": {
+        "id": 1,
+        "message": "Video updated"
+      }
+    },
+    {
+      "path": "/api/media/videos/{id}",
+      "method": "DELETE",
+      "status_code": 204,
+      "response": {}
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "routes": [
+    {
+      "path": "/api/shop/product/1",
+      "method": "GET",
+      "response": {
+        "id": 1,
+        "name": "Valid product"
+      }
+    },
+    {
+      "path": "/api/shop/product/missing",
+      "method": "GET",
+      "status_code": 404,
+      "response": {
+        "error": "Resource not found"
+      }
+    },
+    {
+      "path": "/api/shop/product/validate",
+      "method": "POST",
+      "status_code": 422,
+      "response": {
+        "error": "Validation failed",
+        "fields": {
+          "name": [
+            "This field is required"
+          ]
+        }
+      }
+    },
+    {
+      "path": "/api/shop/product/secure",
+      "method": "GET",
+      "status_code": 401,
+      "response": {
+        "error": "Authentication required"
+      }
+    },
+    {
+      "path": "/api/shop/product/server-error",
+      "method": "GET",
+      "status_code": 500,
+      "response": {
+        "error": "Internal mock server error"
+      }
+    }
+  ]
+}

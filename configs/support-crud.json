@@ -1,0 +1,50 @@
+{
+  "routes": [
+    {
+      "path": "/api/support/tickets",
+      "method": "GET",
+      "response": [
+        {
+          "id": 1,
+          "name": "Sample Ticket 1"
+        },
+        {
+          "id": 2,
+          "name": "Sample Ticket 2"
+        }
+      ]
+    },
+    {
+      "path": "/api/support/tickets/{id}",
+      "method": "GET",
+      "response": {
+        "id": 1,
+        "name": "Sample Ticket 1",
+        "status": "active"
+      }
+    },
+    {
+      "path": "/api/support/tickets",
+      "method": "POST",
+      "status_code": 201,
+      "response": {
+        "id": 101,
+        "message": "Ticket created"
+      }
+    },
+    {
+      "path": "/api/support/tickets/{id}",
+      "method": "PUT",
+      "response": {
+        "id": 1,
+        "message": "Ticket updated"
+      }
+    },
+    {
+      "path": "/api/support/tickets/{id}",
+      "method": "DELETE",
+      "status_code": 204,
+      "response": {}
+    }
+  ]
+}

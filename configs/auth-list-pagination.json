@@ -1,0 +1,31 @@
+{
+  "routes": [
+    {
+      "path": "/api/auth/users",
+      "method": "GET",
+      "response": {
+        "page": 1,
+        "limit": 20,
+        "total": 125,
+        "items": [
+          {
+            "id": 1,
+            "name": "User 1"
+          },
+          {
+            "id": 2,
+            "name": "User 2"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/api/auth/users/{id}",
+      "method": "GET",
+      "response": {
+        "id": 1,
+        "name": "User detail"
+      }
+    }
+  ]
+}

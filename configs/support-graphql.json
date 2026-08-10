@@ -1,0 +1,32 @@
+{
+  "routes": [
+    {
+      "path": "/api/support/graphql",
+      "method": "POST",
+      "graphql_query": "query GetTicket { ticket { id name status } }",
+      "response": {
+        "data": {
+          "ticket": {
+            "id": "1",
+            "name": "Mock ticket",
+            "status": "active"
+          }
+        }
+      }
+    },
+    {
+      "path": "/api/support/graphql",
+      "method": "POST",
+      "graphql_query": "mutation CreateTicket { createTicket { id name } }",
+      "status_code": 201,
+      "response": {
+        "data": {
+          "createticket": {
+            "id": "101",
+            "name": "Created ticket"
+          }
+        }
+      }
+    }
+  ]
+}

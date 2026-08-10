@@ -1,0 +1,32 @@
+{
+  "routes": [
+    {
+      "path": "/api/auth/graphql",
+      "method": "POST",
+      "graphql_query": "query GetUser { user { id name status } }",
+      "response": {
+        "data": {
+          "user": {
+            "id": "1",
+            "name": "Mock user",
+            "status": "active"
+          }
+        }
+      }
+    },
+    {
+      "path": "/api/auth/graphql",
+      "method": "POST",
+      "graphql_query": "mutation CreateUser { createUser { id name } }",
+      "status_code": 201,
+      "response": {
+        "data": {
+          "createuser": {
+            "id": "101",
+            "name": "Created user"
+          }
+        }
+      }
+    }
+  ]
+}

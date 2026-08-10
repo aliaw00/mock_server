@@ -1,0 +1,49 @@
+{
+  "routes": [
+    {
+      "path": "/api/payments/payment/1",
+      "method": "GET",
+      "response": {
+        "id": 1,
+        "name": "Valid payment"
+      }
+    },
+    {
+      "path": "/api/payments/payment/missing",
+      "method": "GET",
+      "status_code": 404,
+      "response": {
+        "error": "Resource not found"
+      }
+    },
+    {
+      "path": "/api/payments/payment/validate",
+      "method": "POST",
+      "status_code": 422,
+      "response": {
+        "error": "Validation failed",
+        "fields": {
+          "name": [
+            "This field is required"
+          ]
+        }
+      }
+    },
+    {
+      "path": "/api/payments/payment/secure",
+      "method": "GET",
+      "status_code": 401,
+      "response": {
+        "error": "Authentication required"
+      }
+    },
+    {
+      "path": "/api/payments/payment/server-error",
+      "method": "GET",
+      "status_code": 500,
+      "response": {
+        "error": "Internal mock server error"
+      }
+    }
+  ]
+}

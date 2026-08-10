@@ -1,0 +1,45 @@
+{
+  "routes": [
+    {
+      "path": "/api/support/tickets/{id}",
+      "method": "GET",
+      "response": {
+        "id": 1,
+        "status": "pending",
+        "next_actions": [
+          "approve",
+          "cancel"
+        ]
+      }
+    },
+    {
+      "path": "/api/support/tickets/{id}/approve",
+      "method": "POST",
+      "response": {
+        "id": 1,
+        "status": "approved"
+      }
+    },
+    {
+      "path": "/api/support/tickets/{id}/cancel",
+      "method": "POST",
+      "response": {
+        "id": 1,
+        "status": "cancelled"
+      }
+    },
+    {
+      "path": "/api/support/tickets/{id}/status",
+      "method": "GET",
+      "response": {
+        "status": "approved",
+        "history": [
+          {
+            "from": "pending",
+            "to": "approved"
+          }
+        ]
+      }
+    }
+  ]
+}

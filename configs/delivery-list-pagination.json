@@ -1,0 +1,31 @@
+{
+  "routes": [
+    {
+      "path": "/api/delivery/shipments",
+      "method": "GET",
+      "response": {
+        "page": 1,
+        "limit": 20,
+        "total": 125,
+        "items": [
+          {
+            "id": 1,
+            "name": "Shipment 1"
+          },
+          {
+            "id": 2,
+            "name": "Shipment 2"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/api/delivery/shipments/{id}",
+      "method": "GET",
+      "response": {
+        "id": 1,
+        "name": "Shipment detail"
+      }
+    }
+  ]
+}

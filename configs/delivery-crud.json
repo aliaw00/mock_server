@@ -1,0 +1,50 @@
+{
+  "routes": [
+    {
+      "path": "/api/delivery/shipments",
+      "method": "GET",
+      "response": [
+        {
+          "id": 1,
+          "name": "Sample Shipment 1"
+        },
+        {
+          "id": 2,
+          "name": "Sample Shipment 2"
+        }
+      ]
+    },
+    {
+      "path": "/api/delivery/shipments/{id}",
+      "method": "GET",
+      "response": {
+        "id": 1,
+        "name": "Sample Shipment 1",
+        "status": "active"
+      }
+    },
+    {
+      "path": "/api/delivery/shipments",
+      "method": "POST",
+      "status_code": 201,
+      "response": {
+        "id": 101,
+        "message": "Shipment created"
+      }
+    },
+    {
+      "path": "/api/delivery/shipments/{id}",
+      "method": "PUT",
+      "response": {
+        "id": 1,
+        "message": "Shipment updated"
+      }
+    },
+    {
+      "path": "/api/delivery/shipments/{id}",
+      "method": "DELETE",
+      "status_code": 204,
+      "response": {}
+    }
+  ]
+}

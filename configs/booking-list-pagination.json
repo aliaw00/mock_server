@@ -1,0 +1,31 @@
+{
+  "routes": [
+    {
+      "path": "/api/booking/properties",
+      "method": "GET",
+      "response": {
+        "page": 1,
+        "limit": 20,
+        "total": 125,
+        "items": [
+          {
+            "id": 1,
+            "name": "Reservation 1"
+          },
+          {
+            "id": 2,
+            "name": "Reservation 2"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/api/booking/properties/{id}",
+      "method": "GET",
+      "response": {
+        "id": 1,
+        "name": "Reservation detail"
+      }
+    }
+  ]
+}
