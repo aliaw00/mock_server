@@ -14,6 +14,8 @@ env/
 !.env.example
 *.pem
 *.key
+dev.md
+
 
 # Build / Packaging
 build/
@@ -74,6 +76,8 @@ temp/
 
 # Local Project Files
 error_*.txt
+prompt.md
 dev*.md
+
 dev.md
 
