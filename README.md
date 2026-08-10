@@ -52,7 +52,12 @@ Launch the application locally using Uvicorn:
 
 ```bash
 uvicorn main:app --reload
-
+```
+or run with python:
+```bash
+python3 main.py
+### silent mode:
+python3 main.py --silent
 ```
 
 Navigate to `http://localhost:8000` in your web browser to access the management dashboard.
