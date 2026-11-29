@@ -5,6 +5,8 @@ from typing import Optional, Dict, List
 
 from logger import logger
 
+_PARAM_PATTERN = re.compile(r'\{[a-zA-Z_][a-zA-Z0-9_]*\}')
+
 def normalize_graphql_query(query: str) -> str:
     """Removes comments and normalizes whitespaces/special characters in a GraphQL query to allow matching."""
     # Remove # comments
@@ -20,12 +22,11 @@ def compile_path_pattern(path_pattern: str) -> Optional[re.Pattern]:
     path = path_pattern if path_pattern.startswith("/") else f"/{path_pattern}"
     
     # Match path parameters: {var_name}
-    param_pattern = re.compile(r'\{[a-zA-Z_][a-zA-Z0-9_]*\}')
-    if not param_pattern.search(path):
+    if not _PARAM_PATTERN.search(path):
         return None
         
-    parts = param_pattern.split(path)
-    placeholders = param_pattern.findall(path)
+    parts = _PARAM_PATTERN.split(path)
+    placeholders = _PARAM_PATTERN.findall(path)
     escaped_parts = [re.escape(part) for part in parts]
     
     regex_str = "^"
@@ -38,8 +39,9 @@ class MockEngine:
     def __init__(self):
         self.active_config: Optional[MockConfig] = None
         self.static_routes: Dict[tuple, List[RouteDefinition]] = {}
-        # Maps HTTP method -> List[(compiled_regex, RouteDefinition)]
         self.dynamic_routes: Dict[str, List[tuple]] = {}
+        # Pre-normalized graphql queries keyed by route id (computed once at load)
+        self._graphql_normalized: Dict[int, str] = {}
 
     def load_config_from_bytes(self, file_bytes: bytes) -> bool:
         """Parses JSON bytes and maps them for quick retrieval."""
@@ -65,12 +67,15 @@ class MockEngine:
         """Creates lookup maps for static and dynamic paths."""
         self.static_routes = {}
         self.dynamic_routes = {}
+        self._graphql_normalized = {}
         if self.active_config:
             for route in self.active_config.routes:
-                # Normalize path (ensure leading slash) and method (uppercase)
                 path = route.path if route.path.startswith("/") else f"/{route.path}"
                 method = route.method.upper()
-                
+
+                if route.graphql_query is not None:
+                    self._graphql_normalized[id(route)] = normalize_graphql_query(route.graphql_query)
+
                 regex_pattern = compile_path_pattern(path)
                 if regex_pattern:
                     if method not in self.dynamic_routes:
@@ -91,13 +96,12 @@ class MockEngine:
                 self.dynamic_routes[method].sort(key=lambda item: (item[1].graphql_query is None))
 
     def get_route_match(self, path: str, method: str, body: Optional[dict] = None) -> Optional[RouteDefinition]:
-        """Finds the matching mock response for an incoming request."""
-        original_path = path
-        path = path if path.startswith("/") else f"/{path}"
         method = method.upper()
-        
+        if not path.startswith("/"):
+            path = f"/{path}"
+
         logger.debug("Looking for route match", {
-            "path": original_path,
+            "path": path,
             "method": method,
             "body_present": body is not None
         })
@@ -139,13 +143,17 @@ class MockEngine:
         return None
 
     def _check_route_criteria(self, route: RouteDefinition, body: Optional[dict]) -> bool:
-        if route.graphql_query:
+        if route.graphql_query is not None:
             if not body or not isinstance(body, dict) or "query" not in body:
                 return False
             incoming_query = body.get("query")
             if not isinstance(incoming_query, str):
                 return False
-            return normalize_graphql_query(incoming_query) == normalize_graphql_query(route.graphql_query)
+            expected = self._graphql_normalized.get(id(route))
+            if expected is None:
+                expected = normalize_graphql_query(route.graphql_query)
+                self._graphql_normalized[id(route)] = expected
+            return normalize_graphql_query(incoming_query) == expected
         return True
 
 # Singleton instance to hold our state

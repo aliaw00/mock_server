@@ -47,7 +47,7 @@ class DashboardLogHandler(logging.Handler):
             records = list(self._records)
 
         if after_id is not None:
-            records = [record for record in records if record["id"] > after_id]
+            records = [r for r in records if r["id"] > after_id]
         return records[-max(1, min(limit, self.max_entries)) :]
 
     def clear(self) -> None:

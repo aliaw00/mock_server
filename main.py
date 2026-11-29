@@ -32,6 +32,9 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+_EXCLUDED_PATHS = {"", "upload-config", "docs", "openapi.json", "redoc", "api/logs", "api/logs/export", "api/logs/clear", "api/status", "api/configs", "api/configs/download"}
+_EXCLUDED_PREFIXES = ("api/configs/", "api/logs")
+
 
 def load_config_catalog() -> list[dict]:
     """Load the static template catalog generated in configs/index.json."""
@@ -226,7 +229,7 @@ async def catch_all_mock_router(request: Request, full_path: str):
     start_time = time.perf_counter()
     request_id = logger.log_request(request)
 
-    if (full_path in {"", "upload-config", "docs", "openapi.json", "redoc", "api/logs", "api/logs/export", "api/logs/clear", "api/status", "api/configs", "api/configs/download"} or full_path.startswith("api/configs/") or full_path.startswith("api/logs")):
+    if (full_path in _EXCLUDED_PATHS or any(full_path.startswith(p) for p in _EXCLUDED_PREFIXES)):
         duration_ms = (time.perf_counter() - start_time) * 1000
         logger.log_response(request_id, 404, {"error": "Not found"}, duration_ms=duration_ms)
         return JSONResponse(status_code=404, content={"error": "Not found"})
@@ -234,7 +237,6 @@ async def catch_all_mock_router(request: Request, full_path: str):
     body_json = None
     if request.method == "POST":
         try:
-            await request.body()
             body_json = await request.json()
         except Exception:
             body_json = None
