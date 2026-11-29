@@ -61,6 +61,14 @@ python3 main.py --silent
 
 Navigate to `http://localhost:8000` in your web browser to access the management dashboard.
 
+**More**
+```bash
+uvicorn main:app --host 0.0.0.0 --port 8080 --reload
+
+# python
+python3 main.py --host 0.0.0.0 --port 8080
+```
+
 ### 3. Deploying & Testing Mock APIs
 
 Upload a `.json` configuration file via the dashboard UI or using `curl`:
