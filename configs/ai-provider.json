@@ -1,0 +1,69 @@
+{
+  "routes": [
+    {
+      "path": "/v1/models",
+      "method": "GET",
+      "status_code": 200,
+      "response": {
+        "object": "list",
+        "data": [
+          {
+            "id": "gpt-3.5-turbo",
+            "object": "model",
+            "created": 1677610602,
+            "owned_by": "system"
+          },
+          {
+            "id": "gpt-4",
+            "object": "model",
+            "created": 1687882411,
+            "owned_by": "system"
+          },
+          {
+            "id": "gpt-4-turbo",
+            "object": "model",
+            "created": 1699000000,
+            "owned_by": "system"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/v1/health",
+      "method": "GET",
+      "status_code": 200,
+      "response": {
+        "status": "ok",
+        "service": "ai-provider-mock",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "path": "/v1/chat/completions",
+      "method": "POST",
+      "status_code": 200,
+      "delay": 2.0,
+      "response": {
+        "id": "chatcmpl-mock123",
+        "object": "chat.completion",
+        "created": 1700000000,
+        "model": "gpt-3.5-turbo",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "The AI Response Message."
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 10,
+          "completion_tokens": 10,
+          "total_tokens": 20
+        }
+      }
+    }
+  ]
+}

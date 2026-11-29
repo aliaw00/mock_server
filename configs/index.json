@@ -838,6 +838,13 @@
     "description": "Slow responses and varied HTTP status codes for loading, empty, retry and error states. Domain focus: delivery / logistics.",
     "path": "configs/delivery-edge-cases.json",
     "filename": "delivery-edge-cases.json"
+  },
+  {
+    "id": "ai-provider",
+    "name": "AI Provider — Mock LLM API",
+    "description": "Mock AI/LLM provider endpoints: /v1/models (list models), /v1/health (health check), /v1/chat/completions (mock chat completion with simulated delay).",
+    "path": "configs/ai-provider.json",
+    "filename": "ai-provider.json"
   }
 ]
 
